@@ -377,6 +377,50 @@ export default function AuthorStudio({ lessons, compose = {} }: AuthorStudioProp
     setMode("test");
   };
 
+  /* ---------------- Today's tasks: what is left, worked out live ---------------- */
+  const traced = new Set((traceStatus ?? []).filter((l) => l.hasTrace).map((l) => l.id));
+  const glyphOf = (id: string) => lessons.find((l) => l.id === id)?.glyph ?? id;
+  type Todo = { key: string; title: string; hint: string; ids: string[] };
+  const todos: Todo[] = [];
+  if (traceStatus) {
+    // a) Base letters still untraced (should be none).
+    const base = lessons.filter((l) => l.order < 1000 && !traced.has(l.id)).map((l) => l.id);
+    if (base.length) todos.push({ key: "base", title: "Trace these letters in full", hint: "Base letters still missing a trace.", ids: base });
+    // b) Grantha letters on their own (needed before Grantha + signs).
+    const grantha = lessons.filter((l) => l.id.endsWith("_grantha") && !traced.has(l.id)).map((l) => l.id);
+    if (grantha.length) todos.push({ key: "grantha", title: "Trace the Grantha letters in full", hint: "Do these before the Grantha + sign rows.", ids: grantha });
+    // c) One sign drawing per row (fast way).
+    const groups = new Map<string, string[]>();
+    for (const [id, info] of Object.entries(compose)) {
+      if (!groups.has(info.group)) groups.set(info.group, []);
+      groups.get(info.group)!.push(id);
+    }
+    Array.from(groups.entries()).forEach(([group, ids]) => {
+      const missing = ids.filter((id) => !traced.has(id));
+      if (missing.length === 0) return;
+      const ready = missing.find((id) => compose[id].baseTrace.length > 0);
+      const first = compose[ready ?? missing[0]];
+      if (group.startsWith("granthasigns") && grantha.length) return; // wait for b)
+      const mark = first.glyph.slice(first.baseGlyph.length) || first.glyph;
+      todos.push({
+        key: `row-${group}`,
+        title: `Draw the sign ${mark} once (${missing.length} letters)`,
+        hint: `Tap the letter, then 1. Fill in, draw only ${mark}, then 3. Copy to all & save.`,
+        ids: [ready ?? missing[0]],
+      });
+    });
+    // d) Letters that change shape (u, uu) and the numbers: by hand.
+    const hand = lessons
+      .filter((l) => /_(u|uu|numbers)$/.test(l.id) && !traced.has(l.id))
+      .map((l) => l.id);
+    if (hand.length) todos.push({ key: "hand", title: `Trace these in full (${hand.length})`, hint: "ு/ூ change the letter's shape, so each is drawn by hand. Then the numbers.", ids: hand });
+  }
+
+  const openTodo = (id: string) => {
+    handleSelectLesson(id);
+    window.setTimeout(() => wrapRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 50);
+  };
+
   const handleSelectLesson = (id: string) => {
     cancelPreview();
     pointsRef.current = [];
@@ -781,6 +825,43 @@ export default function AuthorStudio({ lessons, compose = {} }: AuthorStudioProp
       >
         {selectedLesson.glyph}
       </span>
+
+      <section className="rounded-blob border-2 border-forest bg-cream-soft p-4 shadow-leaf" aria-label="Today's tasks">
+        <h2 className="font-ui text-lg font-extrabold text-forest">📋 Today&apos;s tasks</h2>
+        {!traceStatus ? (
+          <p className="mt-1 font-ui text-sm text-forest-soft">Checking what is left…</p>
+        ) : todos.length === 0 ? (
+          <p className="mt-1 font-ui text-sm font-bold text-forest">All tracing is done. 🎉 Next: listen to the sounds in the Recording Studio and redo any that are wrong.</p>
+        ) : (
+          <ol className="mt-2 space-y-3">
+            {todos.map((t, i) => (
+              <li key={t.key} className="rounded-2xl bg-cream p-3">
+                <p className="font-ui text-sm font-extrabold text-forest">
+                  {i + 1}. {t.title}
+                </p>
+                <p className="font-ui text-xs text-forest-soft">{t.hint}</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {t.ids.map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => openTodo(id)}
+                      className={`min-h-[40px] min-w-[44px] rounded-xl border-2 px-2 font-tamil text-xl font-bold text-forest ${
+                        selectedLesson?.id === id ? "border-forest bg-serpent-soft" : "border-sage-300 bg-cream-soft"
+                      }`}
+                    >
+                      {glyphOf(id)}
+                    </button>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ol>
+        )}
+        <p className="mt-3 font-ui text-xs text-forest-soft">
+          Ticks itself off as you save. Sounds: the AI fills them in automatically; afterwards listen in the Recording Studio and redo only the wrong ones.
+        </p>
+      </section>
 
       <Card>
         <p className="font-ui text-sm text-forest">
