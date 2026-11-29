@@ -94,9 +94,17 @@ export async function getFile(
       res.status,
     );
   }
-  const data = (await res.json()) as { content?: string; sha?: string };
-  if (typeof data.content !== "string" || typeof data.sha !== "string") {
+  const data = (await res.json()) as { content?: string; sha?: string; encoding?: string };
+  if (typeof data.sha !== "string") {
     throw new GithubError(`Unexpected file response for ${filePath}`, 500);
+  }
+  // Files over 1 MB come back without content ("encoding": "none"): read the
+  // blob by sha instead (works up to 100 MB).
+  if (typeof data.content !== "string" || data.encoding === "none" || data.content === "") {
+    const blob = await ghFetch(config, `/repos/${config.owner}/${config.repo}/git/blobs/${data.sha}`);
+    if (!blob.ok) throw new GithubError(`Failed to read ${filePath}: ${blob.status}`, blob.status);
+    const b = (await blob.json()) as { content?: string };
+    return { sha: data.sha, text: Buffer.from(b.content ?? "", "base64").toString("utf-8") };
   }
   const text = Buffer.from(data.content, "base64").toString("utf-8");
   return { sha: data.sha, text };
@@ -210,4 +218,17 @@ export async function commitFiles(
     "Move branch",
   );
   return { commitSha: commit.sha as string };
+}
+
+/**
+ * JSON for lesson and sign files: 2-space indent, but each [x, y] point on
+ * one line and rounded to 4 decimals, so trace-heavy files stay small.
+ */
+export function formatContentJson(data: unknown): string {
+  const text = JSON.stringify(
+    data,
+    (_k, v) => (typeof v === "number" && !Number.isInteger(v) ? Math.round(v * 10000) / 10000 : v),
+    2,
+  );
+  return text.replace(/\[\s+(-?[\d.e+-]+),\s+(-?[\d.e+-]+)\s+\]/g, "[$1, $2]") + "\n";
 }

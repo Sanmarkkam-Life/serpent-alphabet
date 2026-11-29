@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { commitFiles, getFile, GithubError } from "@/lib/github";
+import { commitFiles, getFile, GithubError, formatContentJson } from "@/lib/github";
 import { validateTracePath } from "@/lib/traceValidation";
 import { COMPOUND_ID_RE } from "@/lib/signs";
 import { safeEqual } from "../_auth";
@@ -93,7 +93,7 @@ export async function POST(request: Request) {
     }
     files.push({
       path: signPath,
-      base64: Buffer.from(JSON.stringify(data, null, 2) + "\n", "utf-8").toString("base64"),
+      base64: Buffer.from(formatContentJson(data), "utf-8").toString("base64"),
     });
     const parts = [
       Object.keys(traces).length ? `${Object.keys(traces).length} traces` : "",

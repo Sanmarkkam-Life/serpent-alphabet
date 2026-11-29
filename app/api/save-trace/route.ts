@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getFile, GithubError, putFile } from "@/lib/github";
+import { getFile, GithubError, putFile, formatContentJson } from "@/lib/github";
 import { sanitizeLessonId, validateTracePath } from "@/lib/traceValidation";
 import { COMPOUND_ID_RE } from "@/lib/signs";
 import { safeEqual } from "../_auth";
@@ -105,7 +105,7 @@ export async function POST(request: Request) {
         ? lesson.glyph
         : safeId;
     // 2-space indent + trailing newline matches the repo's existing style.
-    const serialized = JSON.stringify(lesson, null, 2) + "\n";
+    const serialized = formatContentJson(lesson);
 
     try {
       const { commitSha } = await putFile(

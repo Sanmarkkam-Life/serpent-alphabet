@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getFile, GithubError, putBase64File, putFile } from "@/lib/github";
+import { getFile, GithubError, putBase64File, putFile, formatContentJson } from "@/lib/github";
 import { sanitizeLessonId } from "@/lib/traceValidation";
 import { COMPOUND_ID_RE } from "@/lib/signs";
 import { safeEqual } from "../_auth";
@@ -137,7 +137,7 @@ export async function POST(request: Request) {
     const { commitSha } = await putFile(
       config,
       lessonPath,
-      JSON.stringify(freshLesson, null, 2) + "\n",
+      formatContentJson(freshLesson),
       fresh.sha,
       `chore(author): use recorded audio for ${glyph}`,
     );
