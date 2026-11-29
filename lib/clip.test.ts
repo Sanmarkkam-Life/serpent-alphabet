@@ -4,6 +4,7 @@ import {
   encodeWav,
   looksLikeWav,
   resample,
+  splitTake,
   TARGET_PEAK_DB,
   toMono,
 } from "./clip";
@@ -61,5 +62,27 @@ describe("toMono and resample", () => {
     const mono = toMono([new Float32Array([1, 1]), new Float32Array([0, 0])]);
     expect(Array.from(mono)).toEqual([0.5, 0.5]);
     expect(resample(new Float32Array(48000), 48000, 24000).length).toBe(24000);
+  });
+});
+
+describe("splitTake", () => {
+  const rate = 8000;
+  const take = (n: number) => {
+    // n short tones, 0.3 s each, with 0.5 s of silence between.
+    const out = new Float32Array(Math.round(rate * (0.5 + n * 0.8)));
+    for (let k = 0; k < n; k++) {
+      const start = Math.round(rate * (0.5 + k * 0.8));
+      for (let i = 0; i < rate * 0.3; i++) out[start + i] = 0.5 * Math.sin(i / 3);
+    }
+    return out;
+  };
+  it("finds each sound", () => {
+    expect(splitTake(take(18), rate, 18)).toHaveLength(18);
+  });
+  it("says when sounds are missing", () => {
+    expect(splitTake(take(5), rate, 6)).toBeNull();
+  });
+  it("joins extra pieces down to the count", () => {
+    expect(splitTake(take(7), rate, 6)).toHaveLength(6);
   });
 });

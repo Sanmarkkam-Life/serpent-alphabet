@@ -51,6 +51,9 @@ export default function RecordPage() {
         <p className="mt-1 font-ui text-sm text-forest-soft">
           Your voice for every letter. Record, listen, save.
         </p>
+        <a href="/author/row" className="mt-2 inline-block font-ui text-sm font-bold text-forest underline">
+          ⚡ Faster: record a whole row of compound letters in one take →
+        </a>
       </header>
       <RecordStudio letters={letters} />
     </main>

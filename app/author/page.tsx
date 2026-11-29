@@ -79,6 +79,12 @@ export default function AuthorPage() {
         >
           🎙️ Recording studio: all letters on one page →
         </Link>
+        <Link
+          href="/author/row"
+          className="ml-2 mt-3 inline-flex items-center gap-2 rounded-full bg-forest px-4 py-2 font-ui text-sm font-extrabold text-cream shadow-node"
+        >
+          ⚡ Record a whole row in one take →
+        </Link>
       </header>
       <AuthorStudio lessons={lessons} compose={buildCompose()} />
     </main>

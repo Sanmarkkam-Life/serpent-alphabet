@@ -146,3 +146,62 @@ export function looksLikeWav(bytes: Uint8Array): boolean {
 
 /** Longest clip the studio will save (a single syllable never needs more). */
 export const MAX_CLIP_SECONDS = 4;
+
+/**
+ * Split one long take ("kaa … ngaa … chaa …") into exactly `count` sounds.
+ * Voiced stretches are found in 10 ms windows; gaps under 0.25 s are joined;
+ * blips under 0.08 s are dropped; if there are still too many pieces, the
+ * closest pieces are joined. Returns sample ranges, or null when fewer
+ * sounds than `count` were heard.
+ */
+export function splitTake(
+  input: Float32Array,
+  sampleRate: number,
+  count: number,
+): Array<[number, number]> | null {
+  const win = Math.max(1, Math.round(sampleRate * 0.01));
+  const windows = Math.ceil(input.length / win);
+  const rms = new Float32Array(windows);
+  let loudest = 0;
+  for (let w = 0; w < windows; w++) {
+    let sum = 0;
+    const start = w * win;
+    const end = Math.min(start + win, input.length);
+    for (let i = start; i < end; i++) sum += input[i] * input[i];
+    rms[w] = Math.sqrt(sum / Math.max(1, end - start));
+    if (rms[w] > loudest) loudest = rms[w];
+  }
+  if (loudest < dbToGain(-55)) return null;
+  const threshold = loudest * dbToGain(-30);
+  let segs: Array<[number, number]> = [];
+  let open = -1;
+  for (let w = 0; w <= windows; w++) {
+    const voiced = w < windows && rms[w] >= threshold;
+    if (voiced && open < 0) open = w;
+    if (!voiced && open >= 0) {
+      segs.push([open, w]);
+      open = -1;
+    }
+  }
+  const minGap = Math.round(0.25 / 0.01);
+  const merged: Array<[number, number]> = [];
+  for (const s of segs) {
+    const last = merged[merged.length - 1];
+    if (last && s[0] - last[1] < minGap) last[1] = s[1];
+    else merged.push([s[0], s[1]]);
+  }
+  segs = merged.filter(([a, b]) => b - a >= 8);
+  while (segs.length > count) {
+    let best = 1;
+    for (let i = 2; i < segs.length; i++) {
+      if (segs[i][0] - segs[i - 1][1] < segs[best][0] - segs[best - 1][1]) best = i;
+    }
+    segs[best - 1] = [segs[best - 1][0], segs[best][1]];
+    segs.splice(best, 1);
+  }
+  if (segs.length < count) return null;
+  return segs.map(([a, b]) => [
+    Math.max(0, a * win - Math.round(0.12 * sampleRate)),
+    Math.min(input.length, b * win + Math.round(0.2 * sampleRate)),
+  ]);
+}
