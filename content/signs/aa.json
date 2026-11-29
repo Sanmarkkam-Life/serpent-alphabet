@@ -8,11 +8,42 @@
   "name": "The long tail",
   "costume": "A long tail stands beside the letter and stretches its sound: க (ka) becomes கா (kaa).",
   "image": "/signs/aa.png",
-  "audio": {},
+  "audio": {
+    "ka_aa": "/audio/signs/ai/ka_aa.mp3",
+    "nga_aa": "/audio/signs/ai/nga_aa.mp3",
+    "cha_aa": "/audio/signs/ai/cha_aa.mp3",
+    "nya_aa": "/audio/signs/ai/nya_aa.mp3",
+    "tta_aa": "/audio/signs/ai/tta_aa.mp3",
+    "nna_aa": "/audio/signs/ai/nna_aa.mp3",
+    "tha_aa": "/audio/signs/ai/tha_aa.mp3",
+    "na_aa": "/audio/signs/ai/na_aa.mp3",
+    "pa_aa": "/audio/signs/ai/pa_aa.mp3",
+    "ma_aa": "/audio/signs/ai/ma_aa.mp3",
+    "ya_aa": "/audio/signs/ai/ya_aa.mp3",
+    "ra_aa": "/audio/signs/ai/ra_aa.mp3",
+    "la_aa": "/audio/signs/ai/la_aa.mp3",
+    "va_aa": "/audio/signs/ai/va_aa.mp3",
+    "zha_aa": "/audio/signs/ai/zha_aa.mp3",
+    "lla_aa": "/audio/signs/ai/lla_aa.mp3",
+    "rra_aa": "/audio/signs/ai/rra_aa.mp3",
+    "nna2_aa": "/audio/signs/ai/nna2_aa.mp3"
+  },
   "words": [
-    { "word": "வா", "translit": "vaa", "meaning": "come" },
-    { "word": "தா", "translit": "thaa", "meaning": "give" },
-    { "word": "மாமா", "translit": "maamaa", "meaning": "uncle" }
+    {
+      "word": "வா",
+      "translit": "vaa",
+      "meaning": "come"
+    },
+    {
+      "word": "தா",
+      "translit": "thaa",
+      "meaning": "give"
+    },
+    {
+      "word": "மாமா",
+      "translit": "maamaa",
+      "meaning": "uncle"
+    }
   ],
   "words_approved": true
 }
