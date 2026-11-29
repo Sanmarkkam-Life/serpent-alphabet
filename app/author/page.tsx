@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllLessons } from "@/lib/lessons";
@@ -57,6 +59,17 @@ function buildCompose(): Record<string, ComposeInfo> {
   return out;
 }
 
+/** The sign strokes each row was built from (saved by "Copy to all"). */
+function readSignSources(): Record<string, { from: string; strokes: [number, number][][] }> {
+  const dir = path.join(process.cwd(), "content", "signs");
+  const out: Record<string, { from: string; strokes: [number, number][][] }> = {};
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json"))) {
+    const raw = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    Object.assign(out, raw.sign_strokes ?? {});
+  }
+  return out;
+}
+
 export default function AuthorPage() {
   // The 31 letters, then every compound, pulli, Grantha and number form.
   const lessons = [
@@ -86,7 +99,7 @@ export default function AuthorPage() {
           ⚡ Record a whole row in one take →
         </Link>
       </header>
-      <AuthorStudio lessons={lessons} compose={buildCompose()} />
+      <AuthorStudio lessons={lessons} compose={buildCompose()} signSources={readSignSources()} />
     </main>
   );
 }

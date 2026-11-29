@@ -56,6 +56,14 @@ export async function POST(request: Request) {
     if (!v.ok) return json({ error: `${id}: ${v.reason}` }, 400);
     traces[id] = v.path;
   }
+  // The sign strokes a row was built from, kept so rows can be rebuilt
+  // after a base letter is traced again.
+  let signStrokes: { group: string; from: string; strokes: unknown } | null = null;
+  const rawSign = body.signStrokes as Record<string, unknown> | undefined;
+  if (rawSign && typeof rawSign.group === "string" && idOk(rawSign.from)) {
+    const v = validateTracePath(rawSign.strokes);
+    if (v.ok) signStrokes = { group: rawSign.group.slice(0, 40), from: rawSign.from, strokes: v.path };
+  }
   const audios = Array.isArray(body.audios) ? body.audios : [];
   if (Object.keys(traces).length + audios.length === 0) return json({ error: "Nothing to save." }, 400);
   if (Object.keys(traces).length + audios.length > MAX_ITEMS) return json({ error: "Too many items." }, 400);
@@ -83,6 +91,12 @@ export async function POST(request: Request) {
     const data = JSON.parse(file.text) as Record<string, unknown>;
     if (Object.keys(traces).length > 0) {
       data.traces = { ...((data.traces as Record<string, unknown>) ?? {}), ...traces };
+    }
+    if (signStrokes) {
+      data.sign_strokes = {
+        ...((data.sign_strokes as Record<string, unknown>) ?? {}),
+        [signStrokes.group]: { from: signStrokes.from, strokes: signStrokes.strokes },
+      };
     }
     if (Object.keys(audioUrls).length > 0) {
       const map =

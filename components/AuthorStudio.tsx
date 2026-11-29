@@ -40,6 +40,8 @@ export interface AuthorStudioProps {
   lessons: Lesson[];
   /** Compound letters that can be built from the base letter + one sign. */
   compose?: Record<string, ComposeInfo>;
+  /** Per row: the sign strokes it was built from (for "Rebuild"). */
+  signSources?: Record<string, { from: string; strokes: NormalizedPoint[][] }>;
 }
 
 type StudioMode = "record" | "test";
@@ -70,7 +72,7 @@ function isTap(points: readonly (readonly [number, number])[]): boolean {
   return points.every(([x, y]) => Math.hypot(x - x0, y - y0) < 0.02);
 }
 
-export default function AuthorStudio({ lessons, compose = {} }: AuthorStudioProps) {
+export default function AuthorStudio({ lessons, compose = {}, signSources = {} }: AuthorStudioProps) {
   const [selectedId, setSelectedId] = useState<string>(lessons[0]?.id ?? "");
   /** Committed strokes for the current recording (multi-stroke). */
   const [strokes, setStrokes] = useState<NormalizedPoint[][]>([]);
@@ -411,7 +413,7 @@ export default function AuthorStudio({ lessons, compose = {} }: AuthorStudioProp
     });
     // d) Letters that change shape (u, uu) and the numbers: by hand.
     const hand = lessons
-      .filter((l) => /_(u|uu|numbers)$/.test(l.id) && !traced.has(l.id))
+      .filter((l) => (/_(u|uu|numbers)$/.test(l.id) || /1[01]_granthasigns$/.test(l.id)) && !traced.has(l.id))
       .map((l) => l.id);
     if (hand.length) todos.push({ key: "hand", title: `Trace these in full (${hand.length})`, hint: "ு/ூ change the letter's shape, so each is drawn by hand. Then the numbers.", ids: hand });
   }
@@ -455,6 +457,75 @@ export default function AuthorStudio({ lessons, compose = {} }: AuthorStudioProp
       setAuMessage(err instanceof Error ? err.message : "Could not save.");
     } finally {
       setAuBusy(false);
+    }
+  };
+
+  /* Optional: the vowels again, with strokes split the way a hand writes. */
+  const RETRACE_KEY = "tamilearn_retraced_vowels";
+  const [retraced, setRetraced] = useState<string[]>([]);
+  useEffect(() => {
+    try {
+      setRetraced(JSON.parse(window.localStorage.getItem(RETRACE_KEY) ?? "[]"));
+    } catch {
+      /* private mode */
+    }
+  }, []);
+  const markRetraced = (id: string) => {
+    setRetraced((prev) => {
+      const next = prev.includes(id) ? prev : [...prev, id];
+      try {
+        window.localStorage.setItem(RETRACE_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  };
+  const VOWELS = ["a", "aa", "i", "ii", "u", "uu", "e", "ee", "ai", "o", "oo", "au", "aytham"];
+  const vowelsLeft = VOWELS.filter((v) => lessons.some((l) => l.id === v) && !retraced.includes(v));
+
+  /* Rebuild every built row from the latest base letters (after re-tracing). */
+  const [rebuildBusy, setRebuildBusy] = useState(false);
+  const [rebuildMessage, setRebuildMessage] = useState<string | null>(null);
+  const handleRebuild = async () => {
+    if (!authorPassword) {
+      setRebuildMessage("Enter the author password first (bottom of the page).");
+      return;
+    }
+    const byFile: Record<string, Record<string, NormalizedPoint[][]>> = {};
+    const lla = lessons.find((l) => l.id === "lla");
+    for (const [id, info] of Object.entries(compose)) {
+      if (info.baseTrace.length === 0) continue;
+      let trace: NormalizedPoint[][] | null = null;
+      const src = signSources[info.group];
+      if (src && compose[src.from]) {
+        trace = composeFor(src.strokes, compose[src.from], info, COMPOSE_W, COMPOSE_H, measure);
+      } else if (info.group === "au" && signSources["e"] && compose[signSources["e"].from] && lla) {
+        trace = composeAu(info, compose[signSources["e"].from], signSources["e"].strokes, lla.trace_path, COMPOSE_W, COMPOSE_H, measure);
+      }
+      if (!trace) continue;
+      (byFile[info.file] ??= {})[id] = trace;
+    }
+    setRebuildBusy(true);
+    setRebuildMessage(null);
+    let total = 0;
+    try {
+      for (const [file, traces] of Object.entries(byFile)) {
+        const res = await fetch("/api/save-batch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: authorPassword, sign: file, traces }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(`${file}: ${data.error ?? res.status}`);
+        total += Object.keys(traces).length;
+        setRebuildMessage(`Rebuilt ${total} letters so far…`);
+      }
+      setRebuildMessage(`Rebuilt ${total} letters from your latest base letters. Live in about a minute.`);
+    } catch (err) {
+      setRebuildMessage(`Stopped after ${total}: ${err instanceof Error ? err.message : "error"}`);
+    } finally {
+      setRebuildBusy(false);
     }
   };
 
@@ -593,7 +664,12 @@ export default function AuthorStudio({ lessons, compose = {} }: AuthorStudioProp
       const res = await fetch("/api/save-batch", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password: authorPassword, sign: composeInfo.file, traces }),
+        body: JSON.stringify({
+          password: authorPassword,
+          sign: composeInfo.file,
+          traces,
+          signStrokes: { group: composeInfo.group, from: selectedLesson.id, strokes: signStrokes },
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error ?? `Save failed (${res.status})`);
@@ -646,6 +722,7 @@ export default function AuthorStudio({ lessons, compose = {} }: AuthorStudioProp
         throw new Error(data.error ?? `Save failed (${res.status})`);
       }
       setSaveState("saved");
+      markRetraced(selectedLesson.id);
       setSaveMessage(
         `Saved ✓ ${data.points ?? recordedPointCount} points. Live in ~1 min after redeploy.`,
       );
@@ -913,6 +990,45 @@ export default function AuthorStudio({ lessons, compose = {} }: AuthorStudioProp
             ))}
           </ol>
         )}
+        {vowelsLeft.length > 0 && (
+          <div className="mt-3 rounded-2xl bg-cream p-3">
+            <p className="font-ui text-sm font-extrabold text-forest">
+              ✍️ Re-trace the vowels with split strokes ({vowelsLeft.length} left)
+            </p>
+            <p className="font-ui text-xs text-forest-soft">
+              Lift your finger where a hand naturally lifts. Each one ticks off here when you save it.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {vowelsLeft.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => openTodo(id)}
+                  className={`min-h-[40px] min-w-[44px] rounded-xl border-2 px-2 font-tamil text-xl font-bold text-forest ${
+                    selectedLesson?.id === id ? "border-forest bg-serpent-soft" : "border-sage-300 bg-cream-soft"
+                  }`}
+                >
+                  {glyphOf(id)}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <div className="mt-3 rounded-2xl bg-cream p-3">
+          <p className="font-ui text-sm font-extrabold text-forest">🔁 After re-tracing a consonant or Grantha letter</p>
+          <p className="font-ui text-xs text-forest-soft">
+            Rebuild all compound letters from your latest base letters (one tap; vowels don&apos;t need this).
+          </p>
+          <button
+            type="button"
+            onClick={() => void handleRebuild()}
+            disabled={rebuildBusy}
+            className="mt-2 min-h-[44px] rounded-blob bg-sage-100 px-4 font-ui text-sm font-extrabold text-forest disabled:opacity-40"
+          >
+            {rebuildBusy ? "Rebuilding..." : "Rebuild compound letters"}
+          </button>
+          {rebuildMessage && <p className="mt-1 font-ui text-xs font-bold text-forest-deep">{rebuildMessage}</p>}
+        </div>
         <p className="mt-3 font-ui text-xs text-forest-soft">
           Ticks itself off as you save. Sounds: the AI fills them in automatically; afterwards listen in the Recording Studio and redo only the wrong ones.
         </p>
