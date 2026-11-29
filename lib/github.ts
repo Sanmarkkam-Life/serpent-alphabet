@@ -155,3 +155,59 @@ export async function putBase64File(
   const data = (await res.json()) as { commit?: { sha?: string } };
   return { commitSha: data.commit?.sha ?? null };
 }
+
+/**
+ * Write several files in ONE commit (git data API), so a batch of saves
+ * triggers one deploy instead of dozens. Files are base64 (text or binary).
+ */
+export async function commitFiles(
+  config: GithubConfig,
+  files: { path: string; base64: string }[],
+  message: string,
+): Promise<{ commitSha: string }> {
+  const repo = `/repos/${config.owner}/${config.repo}`;
+  const json = async (res: Response, what: string) => {
+    if (!res.ok) throw new GithubError(`${what}: ${res.status} ${res.statusText}`, res.status);
+    return res.json() as Promise<Record<string, unknown>>;
+  };
+  const ref = await json(
+    await ghFetch(config, `${repo}/git/ref/heads/${encodeURIComponent(config.branch)}`),
+    "Read branch",
+  );
+  const headSha = (ref.object as { sha: string }).sha;
+  const head = await json(await ghFetch(config, `${repo}/git/commits/${headSha}`), "Read commit");
+  const baseTree = (head.tree as { sha: string }).sha;
+  const tree = [];
+  for (const f of files) {
+    const blob = await json(
+      await ghFetch(config, `${repo}/git/blobs`, {
+        method: "POST",
+        body: JSON.stringify({ content: f.base64, encoding: "base64" }),
+      }),
+      "Write blob",
+    );
+    tree.push({ path: f.path, mode: "100644", type: "blob", sha: blob.sha as string });
+  }
+  const newTree = await json(
+    await ghFetch(config, `${repo}/git/trees`, {
+      method: "POST",
+      body: JSON.stringify({ base_tree: baseTree, tree }),
+    }),
+    "Write tree",
+  );
+  const commit = await json(
+    await ghFetch(config, `${repo}/git/commits`, {
+      method: "POST",
+      body: JSON.stringify({ message, tree: newTree.sha, parents: [headSha] }),
+    }),
+    "Write commit",
+  );
+  await json(
+    await ghFetch(config, `${repo}/git/refs/heads/${encodeURIComponent(config.branch)}`, {
+      method: "PATCH",
+      body: JSON.stringify({ sha: commit.sha }),
+    }),
+    "Move branch",
+  );
+  return { commitSha: commit.sha as string };
+}

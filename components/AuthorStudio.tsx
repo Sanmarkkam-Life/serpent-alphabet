@@ -1,5 +1,7 @@
 "use client";
 
+import { baseInCompound, composeFor, type ComposeInfo } from "@/lib/composeTrace";
+
 import {
   useCallback,
   useEffect,
@@ -36,6 +38,8 @@ import { Button, Card } from "@/components/ui";
 
 export interface AuthorStudioProps {
   lessons: Lesson[];
+  /** Compound letters that can be built from the base letter + one sign. */
+  compose?: Record<string, ComposeInfo>;
 }
 
 type StudioMode = "record" | "test";
@@ -66,7 +70,7 @@ function isTap(points: readonly (readonly [number, number])[]): boolean {
   return points.every(([x, y]) => Math.hypot(x - x0, y - y0) < 0.02);
 }
 
-export default function AuthorStudio({ lessons }: AuthorStudioProps) {
+export default function AuthorStudio({ lessons, compose = {} }: AuthorStudioProps) {
   const [selectedId, setSelectedId] = useState<string>(lessons[0]?.id ?? "");
   /** Committed strokes for the current recording (multi-stroke). */
   const [strokes, setStrokes] = useState<NormalizedPoint[][]>([]);
@@ -441,6 +445,84 @@ export default function AuthorStudio({ lessons }: AuthorStudioProps) {
       window.sessionStorage.setItem(PASSWORD_STORAGE_KEY, pw);
     } catch {
       // Non-fatal: the password still works for this session in memory.
+    }
+  };
+
+  /* ---------------- Compose: base letter + the sign drawn once ---------------- */
+  const composeInfo = selectedLesson ? compose[selectedLesson.id] : undefined;
+  const [composeMessage, setComposeMessage] = useState<string | null>(null);
+  const [composeBusy, setComposeBusy] = useState(false);
+  const measure = useCallback(
+    (text: string, size: number): number => {
+      const ctx = document.createElement("canvas").getContext("2d");
+      if (!ctx) return 0;
+      ctx.font = `700 ${size}px ${fontFamily}`;
+      return ctx.measureText(text).width;
+    },
+    [fontFamily],
+  );
+  const COMPOSE_W = 390;
+  const COMPOSE_H = 390 / TRACE_CANVAS_ASPECT;
+
+  const handleFillBase = () => {
+    if (!composeInfo) return;
+    if (composeInfo.baseTrace.length === 0) {
+      setComposeMessage(`Trace ${composeInfo.baseGlyph} on its own first.`);
+      return;
+    }
+    cancelPreview();
+    setStrokes(baseInCompound(composeInfo, COMPOSE_W, COMPOSE_H, measure));
+    setComposeMessage(`${composeInfo.baseGlyph} is filled in. Now draw only the sign (tap for a dot).`);
+  };
+
+  const rowIds = composeInfo
+    ? Object.keys(compose).filter((id) => compose[id].group === composeInfo.group)
+    : [];
+
+  const handleCopyRow = async () => {
+    if (!composeInfo || !selectedLesson) return;
+    if (!authorPassword) {
+      setComposeMessage("Enter the author password first (below).");
+      return;
+    }
+    const baseCount = composeInfo.baseTrace.length;
+    const signStrokes = strokes.slice(baseCount);
+    if (baseCount === 0 || signStrokes.length === 0) {
+      setComposeMessage("Tap 1 first, then draw the sign, then copy.");
+      return;
+    }
+    const traces: Record<string, NormalizedPoint[][]> = {};
+    const skipped: string[] = [];
+    for (const id of rowIds) {
+      const target = compose[id];
+      if (target.baseTrace.length === 0) {
+        skipped.push(target.baseGlyph);
+        continue;
+      }
+      traces[id] = composeFor(signStrokes, composeInfo, target, COMPOSE_W, COMPOSE_H, measure);
+    }
+    setComposeBusy(true);
+    setComposeMessage(null);
+    try {
+      const res = await fetch("/api/save-batch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: authorPassword, sign: composeInfo.file, traces }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error ?? `Save failed (${res.status})`);
+      const saved = Object.keys(traces);
+      setTraceStatus((prev) =>
+        prev ? prev.map((l) => (saved.includes(l.id) ? { ...l, hasTrace: true, points: 1 } : l)) : prev,
+      );
+      setComposeMessage(
+        `Saved ${saved.length} letters in one go. Check a few with Preview.` +
+          (skipped.length ? ` Skipped (trace the base first): ${skipped.join(" ")}` : ""),
+      );
+    } catch (err) {
+      setComposeMessage(err instanceof Error ? err.message : "Could not save.");
+    } finally {
+      setComposeBusy(false);
     }
   };
 
@@ -831,6 +913,32 @@ export default function AuthorStudio({ lessons }: AuthorStudioProps) {
           </div>
         </div>
       </section>
+
+      {composeInfo && (
+        <section className="rounded-blob border-2 border-serpent bg-serpent-soft p-4">
+          <h2 className="font-ui text-base font-extrabold text-forest-deep">
+            Fast way: draw the sign once for the whole row
+          </h2>
+          <ol className="mt-1 list-decimal pl-5 font-ui text-sm text-forest">
+            <li>Fill in <span className="font-tamil">{composeInfo.baseGlyph}</span> from its own trace.</li>
+            <li>Draw only the sign on the canvas (tap once for a dot).</li>
+            <li>Copy it to all {rowIds.length} letters of this row and save.</li>
+          </ol>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button variant="secondary" onClick={handleFillBase}>
+              1. Fill in {composeInfo.baseGlyph}
+            </Button>
+            <Button onClick={() => void handleCopyRow()} disabled={composeBusy}>
+              {composeBusy ? "Saving..." : `3. Copy to all ${rowIds.length} & save`}
+            </Button>
+          </div>
+          {composeMessage && (
+            <p className="mt-2 font-ui text-sm font-bold text-forest-deep" role="status">
+              {composeMessage}
+            </p>
+          )}
+        </section>
+      )}
 
       {/* Actions */}
       <section className="space-y-3">
