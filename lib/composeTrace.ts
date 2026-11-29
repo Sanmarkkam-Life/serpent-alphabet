@@ -116,3 +116,32 @@ export function composeFor(
 ): NormalizedPoint[][] {
   return [...baseInCompound(to, w, h, measure), ...moveSignStrokes(signStrokes, from, to, w, h, measure)];
 }
+
+/**
+ * ௌ = the front curl ெ + a ள-shaped tail. Both are already traced (the ெ
+ * row and the letter ள), so build கௌ … னௌ from them without new drawing.
+ */
+export function composeAu(
+  target: ComposeInfo,
+  eSource: ComposeInfo,
+  eSignStrokes: NormalizedPoint[][],
+  llaTrace: NormalizedPoint[][],
+  w: number,
+  h: number,
+  measure: Measure,
+): NormalizedPoint[][] {
+  const T = layout(target, w, h, measure);
+  const front = moveSignStrokes(eSignStrokes, eSource, target, w, h, measure);
+  const lla = fit("ள", w, h, measure);
+  const k = T.fit.size / lla.size;
+  const tailWidth =
+    measure(target.baseGlyph + "ௌ", T.fit.size) - measure(target.baseGlyph + "ெ", T.fit.size);
+  const tailLeft = T.anchors.R - tailWidth;
+  const tail = llaTrace.map((stroke) =>
+    stroke.map(([x, y]) => [
+      (tailLeft + (x * w - lla.left) * k) / w,
+      (h / 2 + (y * h - h / 2) * k) / h,
+    ] as NormalizedPoint),
+  );
+  return [...front, ...baseInCompound(target, w, h, measure), ...tail];
+}

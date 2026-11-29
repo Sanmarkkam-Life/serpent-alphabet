@@ -1,6 +1,6 @@
 "use client";
 
-import { baseInCompound, composeFor, type ComposeInfo } from "@/lib/composeTrace";
+import { baseInCompound, composeAu, composeFor, type ComposeInfo } from "@/lib/composeTrace";
 
 import {
   useCallback,
@@ -415,6 +415,48 @@ export default function AuthorStudio({ lessons, compose = {} }: AuthorStudioProp
       .map((l) => l.id);
     if (hand.length) todos.push({ key: "hand", title: `Trace these in full (${hand.length})`, hint: "ு/ூ change the letter's shape, so each is drawn by hand. Then the numbers.", ids: hand });
   }
+
+  /* ௌ needs no drawing: ெ (already traced in its row) + ள (a letter). */
+  const [auBusy, setAuBusy] = useState(false);
+  const [auMessage, setAuMessage] = useState<string | null>(null);
+  const eSource = compose["ka_e"];
+  const eLesson = lessons.find((l) => l.id === "ka_e");
+  const llaLesson = lessons.find((l) => l.id === "lla");
+  const canBuildAu =
+    !!eSource && !!eLesson && eLesson.trace_path.length > eSource.baseTrace.length && !!llaLesson && llaLesson.trace_path.length > 0;
+  const handleBuildAu = async () => {
+    if (!eSource || !eLesson || !llaLesson) return;
+    if (!authorPassword) {
+      setAuMessage("Enter the author password first (bottom of the page).");
+      return;
+    }
+    const eSign = eLesson.trace_path.slice(eSource.baseTrace.length);
+    const traces: Record<string, NormalizedPoint[][]> = {};
+    for (const [id, info] of Object.entries(compose)) {
+      if (info.group !== "au" || info.baseTrace.length === 0) continue;
+      traces[id] = composeAu(info, eSource, eSign, llaLesson.trace_path, COMPOSE_W, COMPOSE_H, measure);
+    }
+    setAuBusy(true);
+    setAuMessage(null);
+    try {
+      const res = await fetch("/api/save-batch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: authorPassword, sign: "au", traces }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error ?? `Save failed (${res.status})`);
+      const saved = Object.keys(traces);
+      setTraceStatus((prev) =>
+        prev ? prev.map((l) => (saved.includes(l.id) ? { ...l, hasTrace: true, points: 1 } : l)) : prev,
+      );
+      setAuMessage(`Built and saved ${saved.length} letters. Open one (e.g. கௌ) and tap Preview to check.`);
+    } catch (err) {
+      setAuMessage(err instanceof Error ? err.message : "Could not save.");
+    } finally {
+      setAuBusy(false);
+    }
+  };
 
   const openTodo = (id: string) => {
     handleSelectLesson(id);
@@ -840,6 +882,19 @@ export default function AuthorStudio({ lessons, compose = {} }: AuthorStudioProp
                   {i + 1}. {t.title}
                 </p>
                 <p className="font-ui text-xs text-forest-soft">{t.hint}</p>
+                {t.key === "row-au" && canBuildAu && (
+                  <div className="mt-2">
+                    <button
+                      type="button"
+                      onClick={() => void handleBuildAu()}
+                      disabled={auBusy}
+                      className="min-h-[44px] rounded-blob bg-serpent px-4 font-ui text-sm font-extrabold text-forest-deep shadow-node disabled:opacity-40"
+                    >
+                      {auBusy ? "Building..." : "✨ No drawing needed: build all from ெ + ள"}
+                    </button>
+                    {auMessage && <p className="mt-1 font-ui text-xs font-bold text-forest-deep">{auMessage}</p>}
+                  </div>
+                )}
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {t.ids.map((id) => (
                     <button
