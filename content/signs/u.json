@@ -9,7 +9,26 @@
   "costume": "This sign does not sit beside the letter: it changes the letter's own foot, in a few different ways. Look at all 18 and notice the families that change alike.",
   "irregular": true,
   "image": null,
-  "audio": {},
+  "audio": {
+    "ka_u": "/audio/signs/ka_u.wav?v=mx3oisln",
+    "nga_u": "/audio/signs/nga_u.wav?v=mx3oisln",
+    "cha_u": "/audio/signs/cha_u.wav?v=mx3oisln",
+    "nya_u": "/audio/signs/nya_u.wav?v=mx3oisln",
+    "tta_u": "/audio/signs/tta_u.wav?v=mx3oisln",
+    "nna_u": "/audio/signs/nna_u.wav?v=mx3oisln",
+    "tha_u": "/audio/signs/tha_u.wav?v=mx3oisln",
+    "na_u": "/audio/signs/na_u.wav?v=mx3oisln",
+    "pa_u": "/audio/signs/pa_u.wav?v=mx3oisln",
+    "ma_u": "/audio/signs/ma_u.wav?v=mx3oisln",
+    "ya_u": "/audio/signs/ya_u.wav?v=mx3oisln",
+    "ra_u": "/audio/signs/ra_u.wav?v=mx3oisln",
+    "la_u": "/audio/signs/la_u.wav?v=mx3oisln",
+    "va_u": "/audio/signs/va_u.wav?v=mx3oisln",
+    "zha_u": "/audio/signs/zha_u.wav?v=mx3oisln",
+    "lla_u": "/audio/signs/lla_u.wav?v=mx3oisln",
+    "rra_u": "/audio/signs/rra_u.wav?v=mx3oisln",
+    "nna2_u": "/audio/signs/nna2_u.wav?v=mx3oisln"
+  },
   "words": [
     {
       "word": "குடை",
