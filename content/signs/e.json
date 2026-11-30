@@ -8,7 +8,26 @@
   "name": "The curl in front",
   "costume": "A single curl stands BEFORE the letter, but is said after it: க (ka) becomes கெ (ke).",
   "image": "/signs/e.png",
-  "audio": {},
+  "audio": {
+    "ka_e": "/audio/signs/ka_e.wav?v=mx3o5zqg",
+    "nga_e": "/audio/signs/nga_e.wav?v=mx3o5zqg",
+    "cha_e": "/audio/signs/cha_e.wav?v=mx3o5zqg",
+    "nya_e": "/audio/signs/nya_e.wav?v=mx3o5zqg",
+    "tta_e": "/audio/signs/tta_e.wav?v=mx3o5zqg",
+    "nna_e": "/audio/signs/nna_e.wav?v=mx3o5zqg",
+    "tha_e": "/audio/signs/tha_e.wav?v=mx3o5zqg",
+    "na_e": "/audio/signs/na_e.wav?v=mx3o5zqg",
+    "pa_e": "/audio/signs/pa_e.wav?v=mx3o5zqg",
+    "ma_e": "/audio/signs/ma_e.wav?v=mx3o5zqg",
+    "ya_e": "/audio/signs/ya_e.wav?v=mx3o5zqg",
+    "ra_e": "/audio/signs/ra_e.wav?v=mx3o5zqg",
+    "la_e": "/audio/signs/la_e.wav?v=mx3o5zqg",
+    "va_e": "/audio/signs/va_e.wav?v=mx3o5zqg",
+    "zha_e": "/audio/signs/zha_e.wav?v=mx3o5zqg",
+    "lla_e": "/audio/signs/lla_e.wav?v=mx3o5zqg",
+    "rra_e": "/audio/signs/rra_e.wav?v=mx3o5zqg",
+    "nna2_e": "/audio/signs/nna2_e.wav?v=mx3o5zqg"
+  },
   "words": [
     {
       "word": "செடி",
