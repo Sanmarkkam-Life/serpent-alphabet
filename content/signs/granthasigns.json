@@ -54,7 +54,12 @@
     "sha5_granthasigns": "/audio/signs/sha5_granthasigns.wav?v=mx3ow01l",
     "sa5_granthasigns": "/audio/signs/sa5_granthasigns.wav?v=mx3ow01l",
     "ha5_granthasigns": "/audio/signs/ha5_granthasigns.wav?v=mx3ow01l",
-    "ksha5_granthasigns": "/audio/signs/ksha5_granthasigns.wav?v=mx3ow01l"
+    "ksha5_granthasigns": "/audio/signs/ksha5_granthasigns.wav?v=mx3ow01l",
+    "ja3_granthasigns": "/audio/signs/ja3_granthasigns.wav?v=mx3owlp0",
+    "sha3_granthasigns": "/audio/signs/sha3_granthasigns.wav?v=mx3owlp0",
+    "sa3_granthasigns": "/audio/signs/sa3_granthasigns.wav?v=mx3owlp0",
+    "ha3_granthasigns": "/audio/signs/ha3_granthasigns.wav?v=mx3owlp0",
+    "ksha3_granthasigns": "/audio/signs/ksha3_granthasigns.wav?v=mx3owlp0"
   },
   "words": [
     {
