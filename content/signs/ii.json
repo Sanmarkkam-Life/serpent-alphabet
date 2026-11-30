@@ -8,7 +8,26 @@
   "name": "The little loop",
   "costume": "The hook closes into a loop on top and the sound grows long: க (ka) becomes கீ (kii). ட again joins its own way (டீ).",
   "image": "/signs/ii.png",
-  "audio": {},
+  "audio": {
+    "ka_ii": "/audio/signs/ka_ii.wav?v=mx3o18yf",
+    "nga_ii": "/audio/signs/nga_ii.wav?v=mx3o18yf",
+    "cha_ii": "/audio/signs/cha_ii.wav?v=mx3o18yf",
+    "nya_ii": "/audio/signs/nya_ii.wav?v=mx3o18yf",
+    "tta_ii": "/audio/signs/tta_ii.wav?v=mx3o18yf",
+    "nna_ii": "/audio/signs/nna_ii.wav?v=mx3o18yf",
+    "tha_ii": "/audio/signs/tha_ii.wav?v=mx3o18yf",
+    "na_ii": "/audio/signs/na_ii.wav?v=mx3o18yf",
+    "pa_ii": "/audio/signs/pa_ii.wav?v=mx3o18yf",
+    "ma_ii": "/audio/signs/ma_ii.wav?v=mx3o18yf",
+    "ya_ii": "/audio/signs/ya_ii.wav?v=mx3o18yf",
+    "ra_ii": "/audio/signs/ra_ii.wav?v=mx3o18yf",
+    "la_ii": "/audio/signs/la_ii.wav?v=mx3o18yf",
+    "va_ii": "/audio/signs/va_ii.wav?v=mx3o18yf",
+    "zha_ii": "/audio/signs/zha_ii.wav?v=mx3o18yf",
+    "lla_ii": "/audio/signs/lla_ii.wav?v=mx3o18yf",
+    "rra_ii": "/audio/signs/rra_ii.wav?v=mx3o18yf",
+    "nna2_ii": "/audio/signs/nna2_ii.wav?v=mx3o18yf"
+  },
   "words": [
     {
       "word": "நீ",
