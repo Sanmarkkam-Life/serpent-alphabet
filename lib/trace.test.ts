@@ -256,11 +256,12 @@ describe("multi-stroke session", () => {
     expect(s.done).toBe(false);
     expect(s.current).toBe(0);
 
-    // Trace stroke A, lift -> advances to stroke B.
+    // Trace stroke A -> advances to stroke B; the lift ends it.
     s = drag(s, { x: 0.1 * W, y: 0.3 * H }, { x: 0.9 * W, y: 0.3 * H });
     expect(s.failure).toBeNull();
     const liftA = liftStrokeMulti(s);
-    expect(liftA.advanced).toBe(true);
+    // A full stroke now advances under the finger (chime), before the lift.
+    expect(s.awaitingLift).toBe(true);
     expect(liftA.session.current).toBe(1);
     expect(liftA.session.done).toBe(false);
 
@@ -336,5 +337,21 @@ describe("dot strokes (pulli, the dots of ஃ)", () => {
     s = addFingerPointMulti(s, 195, 52);
     expect(s.failure).toBeNull();
     expect(s.done).toBe(true);
+  });
+});
+
+describe("middle stroke done under the finger", () => {
+  it("moves to the next stroke at once and ignores movement until the lift", () => {
+    const a: NormalizedPoint[] = [[0.1, 0.5], [0.3, 0.5]];
+    const b: NormalizedPoint[] = [[0.7, 0.2], [0.7, 0.8]];
+    let s = createMultiStrokeSession([a, b], 390, 520, 40);
+    for (let x = 39; x <= 117; x += 3) s = addFingerPointMulti(s, x, 260);
+    expect(s.current).toBe(1);
+    expect(s.awaitingLift).toBe(true);
+    s = addFingerPointMulti(s, 10, 10); // stray movement: ignored
+    expect(s.failure).toBeNull();
+    const lifted = liftStrokeMulti(s);
+    expect(lifted.session.awaitingLift).toBe(false);
+    expect(lifted.session.current).toBe(1);
   });
 });

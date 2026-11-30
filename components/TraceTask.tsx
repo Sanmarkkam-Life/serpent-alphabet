@@ -23,6 +23,7 @@ import {
   type TraceSession,
 } from "@/lib/trace";
 import { Button, Card } from "@/components/ui";
+import { playStrokeDoneSound } from "@/lib/sfx";
 import { DRAW_TIME_FACTOR, DRAW_TOLERANCE_FACTOR } from "@/lib/xp";
 
 /** Draw-from-memory: how long the one-time peek shows the guide. */
@@ -381,7 +382,14 @@ export default function TraceTask({
   /** Store the updated multi-stroke session, then act on what it decided. */
   const applyMulti = useCallback(
     (next: MultiStrokeSession) => {
+      const prev = msRef.current;
       msRef.current = next;
+      // A middle stroke finished under the finger: chime, show the next one.
+      if (prev && next.current > prev.current && next.awaitingLift) {
+        playStrokeDoneSound();
+        trailRef.current = [];
+        setStrokeIndex(next.current);
+      }
       const pct = Math.round(multiCoveredFraction(next) * 100);
       if (pct !== coveragePctRef.current && !finishedRef.current) {
         coveragePctRef.current = pct;

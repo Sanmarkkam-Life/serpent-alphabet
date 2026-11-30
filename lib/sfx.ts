@@ -96,6 +96,28 @@ export function playPassSound(): void {
   });
 }
 
+/** One stroke of a letter done: a short bright chime ("lift your finger"). */
+export function playStrokeDoneSound(): void {
+  withContext((ac, now) => {
+    const osc = ac.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, now);
+    osc.frequency.exponentialRampToValueAtTime(1320, now + 0.08);
+    const gain = ac.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.12, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+    osc.connect(gain).connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + 0.2);
+  });
+  try {
+    navigator.vibrate?.(20);
+  } catch {
+    /* no vibration */
+  }
+}
+
 /** Task fail: a gentle low thud. Sympathetic, not punishing. */
 export function playFailSound(): void {
   withContext((ac, now) => {

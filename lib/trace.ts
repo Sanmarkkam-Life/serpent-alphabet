@@ -395,6 +395,11 @@ export interface MultiStrokeSession {
   readonly failure: TraceFailure | null;
   /** True once every stroke has been cleared. */
   readonly done: boolean;
+  /**
+   * A middle stroke was finished while the finger is still down: the next
+   * stroke is already shown, and further movement is ignored until the lift.
+   */
+  readonly awaitingLift?: boolean;
 }
 
 export function createMultiStrokeSession(
@@ -420,7 +425,7 @@ export function addFingerPointMulti(
   x: number,
   y: number,
 ): MultiStrokeSession {
-  if (session.failure !== null || session.done) return session;
+  if (session.failure !== null || session.done || session.awaitingLift) return session;
   const active = session.strokes[session.current];
   if (!active) return session;
   const updated = addFingerPoint(active, x, y);
@@ -436,6 +441,11 @@ export function addFingerPointMulti(
   if (isLast && isAutoComplete(updated)) {
     return { ...session, strokes, done: true };
   }
+  // A middle stroke is complete: move on now (the learner hears a chime
+  // and sees the next start) and wait for the finger to lift.
+  if (!isLast && isAutoComplete(updated)) {
+    return { ...session, strokes, current: session.current + 1, awaitingLift: true };
+  }
   return { ...session, strokes };
 }
 
@@ -450,6 +460,10 @@ export function liftStrokeMulti(session: MultiStrokeSession): {
 } {
   if (session.failure !== null || session.done) {
     return { session, advanced: false };
+  }
+  // Already advanced mid-gesture: the lift just ends that stroke.
+  if (session.awaitingLift) {
+    return { session: { ...session, awaitingLift: false }, advanced: false };
   }
   const active = session.strokes[session.current];
   if (!active) return { session, advanced: false };
