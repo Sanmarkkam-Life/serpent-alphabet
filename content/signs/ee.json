@@ -8,7 +8,26 @@
   "name": "The double curl in front",
   "costume": "A curl with a loop stands BEFORE the letter and the sound is long: க (ka) becomes கே (kee).",
   "image": "/signs/ee.png",
-  "audio": {},
+  "audio": {
+    "ka_ee": "/audio/signs/ka_ee.wav?v=mx3o7kdt",
+    "nga_ee": "/audio/signs/nga_ee.wav?v=mx3o7kdt",
+    "cha_ee": "/audio/signs/cha_ee.wav?v=mx3o7kdt",
+    "nya_ee": "/audio/signs/nya_ee.wav?v=mx3o7kdt",
+    "tta_ee": "/audio/signs/tta_ee.wav?v=mx3o7kdt",
+    "nna_ee": "/audio/signs/nna_ee.wav?v=mx3o7kdt",
+    "tha_ee": "/audio/signs/tha_ee.wav?v=mx3o7kdt",
+    "na_ee": "/audio/signs/na_ee.wav?v=mx3o7kdt",
+    "pa_ee": "/audio/signs/pa_ee.wav?v=mx3o7kdt",
+    "ma_ee": "/audio/signs/ma_ee.wav?v=mx3o7kdt",
+    "ya_ee": "/audio/signs/ya_ee.wav?v=mx3o7kdt",
+    "ra_ee": "/audio/signs/ra_ee.wav?v=mx3o7kdt",
+    "la_ee": "/audio/signs/la_ee.wav?v=mx3o7kdt",
+    "va_ee": "/audio/signs/va_ee.wav?v=mx3o7kdt",
+    "zha_ee": "/audio/signs/zha_ee.wav?v=mx3o7kdt",
+    "lla_ee": "/audio/signs/lla_ee.wav?v=mx3o7kdt",
+    "rra_ee": "/audio/signs/rra_ee.wav?v=mx3o7kdt",
+    "nna2_ee": "/audio/signs/nna2_ee.wav?v=mx3o7kdt"
+  },
   "words": [
     {
       "word": "மேலே",
