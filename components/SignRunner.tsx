@@ -76,10 +76,30 @@ function play(
   ref: React.MutableRefObject<HTMLAudioElement | null>,
 ) {
   if (!src) return;
-  ref.current?.pause();
-  const el = new Audio(src);
-  ref.current = el;
-  void el.play().catch(() => undefined);
+  // One element, reused: a fresh Audio() per tap could be cut off when the
+  // previous one was still loading (the "Play again does nothing" case).
+  let el = ref.current;
+  if (!el) {
+    el = new Audio();
+    el.preload = "auto";
+    ref.current = el;
+  }
+  el.pause();
+  const absolute = new URL(src, window.location.href).href;
+  if (el.src !== absolute) {
+    el.src = src;
+    el.load();
+  }
+  try {
+    el.currentTime = 0;
+  } catch {
+    /* not seekable yet */
+  }
+  const target = el;
+  void target.play().catch(() => {
+    // Not ready yet: play once it can.
+    target.addEventListener("canplay", () => void target.play().catch(() => undefined), { once: true });
+  });
 }
 
 export default function SignRunner({
