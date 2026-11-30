@@ -118,6 +118,25 @@ export function playStrokeDoneSound(): void {
   }
 }
 
+/** A whole letter drawn: a soft rising three-note "ta-da" (C, E, G). */
+export function playLetterDoneSound(): void {
+  withContext((ac, now) => {
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const t = now + i * 0.09;
+      const osc = ac.createOscillator();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, t);
+      const gain = ac.createGain();
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(i === 2 ? 0.09 : 0.07, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + (i === 2 ? 0.45 : 0.2));
+      osc.connect(gain).connect(ac.destination);
+      osc.start(t);
+      osc.stop(t + 0.5);
+    });
+  });
+}
+
 /** Task fail: a gentle low thud. Sympathetic, not punishing. */
 export function playFailSound(): void {
   withContext((ac, now) => {

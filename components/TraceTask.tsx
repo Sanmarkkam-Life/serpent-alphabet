@@ -23,7 +23,7 @@ import {
   type TraceSession,
 } from "@/lib/trace";
 import { Button, Card } from "@/components/ui";
-import { playStrokeDoneSound } from "@/lib/sfx";
+import { playLetterDoneSound, playStrokeDoneSound } from "@/lib/sfx";
 import { DRAW_TIME_FACTOR, DRAW_TOLERANCE_FACTOR } from "@/lib/xp";
 
 /** Draw-from-memory: how long the one-time peek shows the guide. */
@@ -332,6 +332,7 @@ export default function TraceTask({
       phaseRef.current = nextPhase;
       setPhase(nextPhase);
       if (outcome === "pass") {
+        playLetterDoneSound();
         coveragePctRef.current = 100;
         setCoveragePct(100);
       }
