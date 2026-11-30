@@ -9,7 +9,26 @@
   "costume": "Like ு, it changes the letter's own foot, and the sound grows long. Compare each one with its ு partner.",
   "irregular": true,
   "image": null,
-  "audio": {},
+  "audio": {
+    "ka_uu": "/audio/signs/ka_uu.wav?v=mx3ofenm",
+    "nga_uu": "/audio/signs/nga_uu.wav?v=mx3ofenm",
+    "cha_uu": "/audio/signs/cha_uu.wav?v=mx3ofenm",
+    "nya_uu": "/audio/signs/nya_uu.wav?v=mx3ofenm",
+    "tta_uu": "/audio/signs/tta_uu.wav?v=mx3ofenm",
+    "nna_uu": "/audio/signs/nna_uu.wav?v=mx3ofenm",
+    "tha_uu": "/audio/signs/tha_uu.wav?v=mx3ofenm",
+    "na_uu": "/audio/signs/na_uu.wav?v=mx3ofenm",
+    "pa_uu": "/audio/signs/pa_uu.wav?v=mx3ofenm",
+    "ma_uu": "/audio/signs/ma_uu.wav?v=mx3ofenm",
+    "ya_uu": "/audio/signs/ya_uu.wav?v=mx3ofenm",
+    "ra_uu": "/audio/signs/ra_uu.wav?v=mx3ofenm",
+    "la_uu": "/audio/signs/la_uu.wav?v=mx3ofenm",
+    "va_uu": "/audio/signs/va_uu.wav?v=mx3ofenm",
+    "zha_uu": "/audio/signs/zha_uu.wav?v=mx3ofenm",
+    "lla_uu": "/audio/signs/lla_uu.wav?v=mx3ofenm",
+    "rra_uu": "/audio/signs/rra_uu.wav?v=mx3ofenm",
+    "nna2_uu": "/audio/signs/nna2_uu.wav?v=mx3ofenm"
+  },
   "words": [
     {
       "word": "பூ",
