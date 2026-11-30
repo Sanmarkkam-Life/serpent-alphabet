@@ -75,7 +75,21 @@
     }
   ],
   "image": null,
-  "audio": {},
+  "audio": {
+    "n0_numbers": "/audio/signs/n0_numbers.wav?v=mx3odeij",
+    "n1_numbers": "/audio/signs/n1_numbers.wav?v=mx3odeij",
+    "n2_numbers": "/audio/signs/n2_numbers.wav?v=mx3odeij",
+    "n3_numbers": "/audio/signs/n3_numbers.wav?v=mx3odeij",
+    "n4_numbers": "/audio/signs/n4_numbers.wav?v=mx3odeij",
+    "n5_numbers": "/audio/signs/n5_numbers.wav?v=mx3odeij",
+    "n6_numbers": "/audio/signs/n6_numbers.wav?v=mx3odeij",
+    "n7_numbers": "/audio/signs/n7_numbers.wav?v=mx3odeij",
+    "n8_numbers": "/audio/signs/n8_numbers.wav?v=mx3odeij",
+    "n9_numbers": "/audio/signs/n9_numbers.wav?v=mx3odeij",
+    "n10_numbers": "/audio/signs/n10_numbers.wav?v=mx3odeij",
+    "n100_numbers": "/audio/signs/n100_numbers.wav?v=mx3odeij",
+    "n1000_numbers": "/audio/signs/n1000_numbers.wav?v=mx3odeij"
+  },
   "words": [],
   "words_approved": false,
   "traces": {
