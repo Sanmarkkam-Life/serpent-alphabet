@@ -89,7 +89,9 @@ export function buildCompounds(
       consonantId: cid,
       consonant: glyph,
       glyph: glyph + mark,
-      translit: root + sound,
+      // A pure consonant (pulli) is said with a short "i" before it, as
+      // Tamil is taught: க் "ik", ம் "im", ப் "ip".
+      translit: sound === "" ? `i${root}` : root + sound,
       audio: audio[id] ?? null,
       trace: [],
     };
@@ -138,7 +140,7 @@ export function signsFromRaw(raws: any[]): Sign[] {
       .flatMap((s) =>
         GRANTHA_ROOTS.map((g) => {
           const id = compoundId(`${g.id}${s.order}`, set.id);
-          return { id, consonantId: g.id, consonant: g.glyph, glyph: g.glyph + s.sign, translit: g.root + s.sound, audio: saved[id] ?? null, trace: [] };
+          return { id, consonantId: g.id, consonant: g.glyph, glyph: g.glyph + s.sign, translit: s.sound === "" ? `i${g.root}` : g.root + s.sound, audio: saved[id] ?? null, trace: [] };
         }),
       );
   }

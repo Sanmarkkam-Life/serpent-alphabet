@@ -49,7 +49,7 @@ export default function RowPage() {
       <header className="mb-5">
         <h1 className="font-ui text-2xl font-bold text-forest">Record a whole row</h1>
         <p className="mt-1 font-ui text-sm text-forest-soft">
-          One take per row: read the letters in order with a short pause between them. The take is cut into one sound per letter. Works best in Chrome.
+          One take per row: read the letters in order with about one second of pause between them. The take is cut into one sound per letter. Works best in Chrome.
         </p>
         <Link href="/author/record" className="mt-2 inline-block font-ui text-sm font-bold text-forest underline">
           Or record one letter at a time →

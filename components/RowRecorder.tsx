@@ -40,12 +40,17 @@ export default function RowRecorder({ rows }: { rows: Row[] }) {
   const [rowKey, setRowKey] = useState(rows[0]?.key ?? "");
   const [state, setState] = useState<State>({ kind: "idle" });
   const [password, setPassword] = useState("");
+  // Show the box until a password is stored, not just while it is empty
+  // (it used to vanish after the first typed letter).
+  const [askPassword, setAskPassword] = useState(true);
   const handleRef = useRef<RecordingHandle | null>(null);
   const row = rows.find((r) => r.key === rowKey) ?? rows[0];
 
   useEffect(() => {
     try {
-      setPassword(window.sessionStorage.getItem(PASSWORD_STORAGE_KEY) ?? "");
+      const stored = window.sessionStorage.getItem(PASSWORD_STORAGE_KEY) ?? "";
+      setPassword(stored);
+      setAskPassword(stored === "");
     } catch {
       /* private mode */
     }
@@ -120,6 +125,7 @@ export default function RowRecorder({ rows }: { rows: Row[] }) {
       if (!res.ok) throw new Error(data.error ?? `Save failed (${res.status})`);
       try {
         window.sessionStorage.setItem(PASSWORD_STORAGE_KEY, password);
+        setAskPassword(false);
       } catch {
         /* ignore */
       }
@@ -154,7 +160,7 @@ export default function RowRecorder({ rows }: { rows: Row[] }) {
 
       <section className="rounded-blob bg-cream-soft p-4 shadow-leaf">
         <p className="font-ui text-sm text-forest-soft">
-          Read these {row.letters.length} in order, with a short pause after each ({done} already recorded):
+          Read these {row.letters.length} in order, with a pause of about one second after each ({done} already recorded):
         </p>
         <ol className="mt-2 grid grid-cols-3 gap-2">
           {row.letters.map((l, i) => (
@@ -190,7 +196,7 @@ export default function RowRecorder({ rows }: { rows: Row[] }) {
         )}
       </div>
 
-      {!password && (
+      {askPassword && (
         <input
           type="password"
           placeholder="Author password"

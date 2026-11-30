@@ -8,6 +8,7 @@ describe("buildCompounds", () => {
     expect(list[0]).toMatchObject({ id: "ka_aa", glyph: "கா", translit: "kaa", audio: "/audio/signs/ka_aa.wav" });
     expect(list[17].glyph).toBe("னா");
     expect(list[1].audio).toBeNull();
+    expect(buildCompounds("pulli", "்", "", {})[9].translit).toBe("im");
   });
   it("ids match the save-audio pattern", () => {
     for (const c of list) expect(COMPOUND_ID_RE.test(c.id)).toBe(true);
