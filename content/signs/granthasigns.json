@@ -9,7 +9,13 @@
   "name": "Grantha with signs",
   "costume": "The Grantha letters wear the same signs as every body letter: ஜ (ja) becomes ஜா (jaa), ஜி (ji), ஜோ (jo), and with the dot ஜ் (j).",
   "image": null,
-  "audio": {},
+  "audio": {
+    "ja11_granthasigns": "/audio/signs/ja11_granthasigns.wav?v=mx3oe0wm",
+    "sha11_granthasigns": "/audio/signs/sha11_granthasigns.wav?v=mx3oe0wm",
+    "sa11_granthasigns": "/audio/signs/sa11_granthasigns.wav?v=mx3oe0wm",
+    "ha11_granthasigns": "/audio/signs/ha11_granthasigns.wav?v=mx3oe0wm",
+    "ksha11_granthasigns": "/audio/signs/ksha11_granthasigns.wav?v=mx3oe0wm"
+  },
   "words": [
     {
       "word": "ஜோதி",
