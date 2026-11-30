@@ -8,7 +8,26 @@
   "name": "Double curl in front, tail behind",
   "costume": "The double curl (ே) in front and the long tail (ா) behind: க (ka) becomes கோ (koo).",
   "image": "/signs/oo.png",
-  "audio": {},
+  "audio": {
+    "ka_oo": "/audio/signs/ka_oo.wav?v=mx3oca3z",
+    "nga_oo": "/audio/signs/nga_oo.wav?v=mx3oca3z",
+    "cha_oo": "/audio/signs/cha_oo.wav?v=mx3oca3z",
+    "nya_oo": "/audio/signs/nya_oo.wav?v=mx3oca3z",
+    "tta_oo": "/audio/signs/tta_oo.wav?v=mx3oca3z",
+    "nna_oo": "/audio/signs/nna_oo.wav?v=mx3oca3z",
+    "tha_oo": "/audio/signs/tha_oo.wav?v=mx3oca3z",
+    "na_oo": "/audio/signs/na_oo.wav?v=mx3oca3z",
+    "pa_oo": "/audio/signs/pa_oo.wav?v=mx3oca3z",
+    "ma_oo": "/audio/signs/ma_oo.wav?v=mx3oca3z",
+    "ya_oo": "/audio/signs/ya_oo.wav?v=mx3oca3z",
+    "ra_oo": "/audio/signs/ra_oo.wav?v=mx3oca3z",
+    "la_oo": "/audio/signs/la_oo.wav?v=mx3oca3z",
+    "va_oo": "/audio/signs/va_oo.wav?v=mx3oca3z",
+    "zha_oo": "/audio/signs/zha_oo.wav?v=mx3oca3z",
+    "lla_oo": "/audio/signs/lla_oo.wav?v=mx3oca3z",
+    "rra_oo": "/audio/signs/rra_oo.wav?v=mx3oca3z",
+    "nna2_oo": "/audio/signs/nna2_oo.wav?v=mx3oca3z"
+  },
   "words": [
     {
       "word": "போ",
