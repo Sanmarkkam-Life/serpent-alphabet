@@ -8,7 +8,26 @@
   "name": "The twin curls in front",
   "costume": "Two joined curls stand BEFORE the letter: க (ka) becomes கை (kai).",
   "image": "/signs/ai.png",
-  "audio": {},
+  "audio": {
+    "ka_ai": "/audio/signs/ka_ai.wav?v=mx3o8mwj",
+    "nga_ai": "/audio/signs/nga_ai.wav?v=mx3o8mwj",
+    "cha_ai": "/audio/signs/cha_ai.wav?v=mx3o8mwj",
+    "nya_ai": "/audio/signs/nya_ai.wav?v=mx3o8mwj",
+    "tta_ai": "/audio/signs/tta_ai.wav?v=mx3o8mwj",
+    "nna_ai": "/audio/signs/nna_ai.wav?v=mx3o8mwj",
+    "tha_ai": "/audio/signs/tha_ai.wav?v=mx3o8mwj",
+    "na_ai": "/audio/signs/na_ai.wav?v=mx3o8mwj",
+    "pa_ai": "/audio/signs/pa_ai.wav?v=mx3o8mwj",
+    "ma_ai": "/audio/signs/ma_ai.wav?v=mx3o8mwj",
+    "ya_ai": "/audio/signs/ya_ai.wav?v=mx3o8mwj",
+    "ra_ai": "/audio/signs/ra_ai.wav?v=mx3o8mwj",
+    "la_ai": "/audio/signs/la_ai.wav?v=mx3o8mwj",
+    "va_ai": "/audio/signs/va_ai.wav?v=mx3o8mwj",
+    "zha_ai": "/audio/signs/zha_ai.wav?v=mx3o8mwj",
+    "lla_ai": "/audio/signs/lla_ai.wav?v=mx3o8mwj",
+    "rra_ai": "/audio/signs/rra_ai.wav?v=mx3o8mwj",
+    "nna2_ai": "/audio/signs/nna2_ai.wav?v=mx3o8mwj"
+  },
   "words": [
     {
       "word": "இலை",
