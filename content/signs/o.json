@@ -8,7 +8,26 @@
   "name": "Curl in front, tail behind",
   "costume": "The letter wears the front curl (ெ) and the long tail (ா) together: க (ka) becomes கொ (ko).",
   "image": "/signs/o.png",
-  "audio": {},
+  "audio": {
+    "ka_o": "/audio/signs/ka_o.wav?v=mx3ob5il",
+    "nga_o": "/audio/signs/nga_o.wav?v=mx3ob5il",
+    "cha_o": "/audio/signs/cha_o.wav?v=mx3ob5il",
+    "nya_o": "/audio/signs/nya_o.wav?v=mx3ob5il",
+    "tta_o": "/audio/signs/tta_o.wav?v=mx3ob5il",
+    "nna_o": "/audio/signs/nna_o.wav?v=mx3ob5il",
+    "tha_o": "/audio/signs/tha_o.wav?v=mx3ob5il",
+    "na_o": "/audio/signs/na_o.wav?v=mx3ob5il",
+    "pa_o": "/audio/signs/pa_o.wav?v=mx3ob5il",
+    "ma_o": "/audio/signs/ma_o.wav?v=mx3ob5il",
+    "ya_o": "/audio/signs/ya_o.wav?v=mx3ob5il",
+    "ra_o": "/audio/signs/ra_o.wav?v=mx3ob5il",
+    "la_o": "/audio/signs/la_o.wav?v=mx3ob5il",
+    "va_o": "/audio/signs/va_o.wav?v=mx3ob5il",
+    "zha_o": "/audio/signs/zha_o.wav?v=mx3ob5il",
+    "lla_o": "/audio/signs/lla_o.wav?v=mx3ob5il",
+    "rra_o": "/audio/signs/rra_o.wav?v=mx3ob5il",
+    "nna2_o": "/audio/signs/nna2_o.wav?v=mx3ob5il"
+  },
   "words": [
     {
       "word": "கொடி",
