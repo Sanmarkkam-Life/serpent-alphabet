@@ -85,7 +85,14 @@ export async function POST(request: Request) {
     audioUrls[a.id] = `/audio/signs/${a.id}.${ext}?v=${stamp}`;
   }
 
+  // Another save (or the Drive sync) can land between our read and our
+  // commit; then the branch move is refused. Re-read and try again.
+  const audioFiles = [...files];
+  let lastErr: unknown = null;
+  for (let attempt = 1; attempt <= 4; attempt++) {
   try {
+    files.length = 0;
+    files.push(...audioFiles);
     const signPath = `content/signs/${sign}.json`;
     const file = await getFile(config, signPath);
     const data = JSON.parse(file.text) as Record<string, unknown>;
@@ -116,7 +123,13 @@ export async function POST(request: Request) {
     const { commitSha } = await commitFiles(config, files, `chore(author): ${parts.join(" and ")} for ${sign}`);
     return json({ ok: true, commit: commitSha, audio: audioUrls, traces: Object.keys(traces) }, 200);
   } catch (err) {
-    const status = err instanceof GithubError ? err.status : 500;
-    return json({ error: "Could not save. Try again." }, status);
+    lastErr = err;
+    const retryable = err instanceof GithubError && [409, 422, 500, 502, 503].includes(err.status);
+    if (!retryable || attempt === 4) break;
+    await new Promise((r) => setTimeout(r, 800 * attempt));
   }
+  }
+  const status = lastErr instanceof GithubError ? lastErr.status : 500;
+  const detail = lastErr instanceof Error ? ` (${lastErr.message})` : "";
+  return json({ error: `Could not save. Tap Save again.${detail}` }, status);
 }

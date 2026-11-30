@@ -26,7 +26,7 @@ type State =
   | { kind: "ready"; clips: { id: string; wav: Uint8Array; url: string }[] }
   | { kind: "saving"; clips: { id: string; wav: Uint8Array; url: string }[] }
   | { kind: "saved"; count: number }
-  | { kind: "error"; message: string };
+  | { kind: "error"; message: string; clips?: { id: string; wav: Uint8Array; url: string }[] };
 
 function toBase64(bytes: Uint8Array): string {
   let bin = "";
@@ -103,13 +103,13 @@ export default function RowRecorder({ rows }: { rows: Row[] }) {
   };
 
   const save = async () => {
-    if (state.kind !== "ready") return;
+    if (state.kind !== "ready" && !(state.kind === "error" && state.clips)) return;
     if (!password) {
       setState({ ...state });
       alert("Enter the author password first.");
       return;
     }
-    const clips = state.clips;
+    const clips = state.clips!;
     setState({ kind: "saving", clips });
     try {
       const res = await fetch("/api/save-batch", {
@@ -131,12 +131,14 @@ export default function RowRecorder({ rows }: { rows: Row[] }) {
       }
       setState({ kind: "saved", count: clips.length });
     } catch (err) {
-      setState({ kind: "error", message: err instanceof Error ? err.message : "Could not save." });
+      // Keep the take: the author can tap Save again without re-recording.
+      setState({ kind: "error", message: err instanceof Error ? err.message : "Could not save.", clips });
     }
   };
 
   const play = (url: string) => void new Audio(url).play().catch(() => undefined);
-  const clips = state.kind === "ready" || state.kind === "saving" ? state.clips : null;
+  const clips =
+    state.kind === "ready" || state.kind === "saving" ? state.clips : state.kind === "error" ? state.clips ?? null : null;
 
   return (
     <div className="flex flex-col gap-4">
