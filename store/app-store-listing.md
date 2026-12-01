@@ -12,7 +12,7 @@ Draft for human review. Paste into App Store Connect → TamiLearn → App Infor
 - **Copyright:** © 2026 Sanmarkkam Life
 - **Support URL:** https://sanmarkkamlife.org/tamilearn/
 - **Marketing URL:** https://sanmarkkamlife.org/tamilearn/
-- **Privacy policy URL:** required. Check that sanmarkkamlife.org has a privacy page that covers the app (one line is enough: "The TamiLearn app collects no personal data; progress stays on your device"). ⚠ Not checked yet.
+- **Privacy policy URL:** https://sanmarkkamlife.org/tamilearn-privacy/ (text in `store/privacy-policy.md`; page not published yet).
 - **Devices:** iPhone only (iPads run the iPhone version). This means only iPhone screenshots are needed.
 
 ## Promotional text (170 max)
@@ -91,7 +91,7 @@ Make them from the web app in a browser sized 440 × 956 at 3× zoom (same pixel
 Captions: Nunito, forest green on cream, as in the app. Claude can produce the raw screenshots in its browser; the user picks the final set.
 
 ## Before submitting for review (checklist)
-- [ ] A proper 1024 × 1024 app icon. The current one is the 512 px icon enlarged (`assets/icon-only.png`); it looks soft. Re-export the golden snake icon at 1024 px and run `npx @capacitor/assets generate --ios`.
+- [x] 1024 px icon: the 512 artwork enlarged and sharpened (`assets/icon-only.png`). A true 1024 render would still be nicer.
 - [ ] Privacy policy page live and linked.
 - [ ] Test the TestFlight build on an iPhone: a full lesson, the microphone step, a sign lesson, Donate opening Safari, airplane mode.
 - [ ] Screenshots uploaded.

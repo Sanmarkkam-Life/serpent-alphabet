@@ -10,7 +10,7 @@ The description, promotional text and screenshot plan are shared with `app-store
 - **Category:** Education. **Tags:** Language learning, Education.
 - **Contact email:** the organisation's public address (the user fills it in).
 - **Website:** https://sanmarkkamlife.org/tamilearn/
-- **Privacy policy URL:** required, same page as for Apple. ⚠ Not checked yet.
+- **Privacy policy URL:** https://sanmarkkamlife.org/tamilearn-privacy/ (text in `store/privacy-policy.md`; page not published yet).
 
 ## Short description (80 max)
 Learn the Tamil alphabet: a friendly golden snake for every letter. Free, no ads. (79)
