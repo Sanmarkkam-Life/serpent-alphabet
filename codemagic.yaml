@@ -1,0 +1,46 @@
+# Codemagic: builds the TamiLearn iPhone app on a cloud Mac and sends it to
+# TestFlight. Started by hand in Codemagic (no automatic builds), so the free
+# 500 build minutes a month are spent only when we choose.
+#
+# Uses the SAME Codemagic team and App Store Connect API key as Pocket
+# Sanmarkkam. The key is stored in Codemagic (Team settings → Integrations →
+# Developer Portal); this file only names it. No key or password lives here.
+workflows:
+  tamilearn-ios-testflight:
+    name: TamiLearn iOS → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      # Must match the key's name in Codemagic exactly (shared with Pocket).
+      app_store_connect: Sanmarkkam Life ASC
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: org.sanmarkkamlife.tamilearn
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Install packages
+        script: npm ci
+      - name: Build the static app and copy it into the Xcode project
+        script: npm run build:ios
+      - name: Build number (Codemagic's own counter, always increasing)
+        script: |
+          cd ios/App
+          agvtool new-version -all $BUILD_NUMBER
+      - name: Signing profiles
+        script: xcode-project use-profiles
+      - name: Build the .ipa
+        script: |
+          xcode-project build-ipa \
+            --project ios/App/App.xcodeproj \
+            --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        # Never submits for App Store review: that is a separate, human step.
+        submit_to_app_store: false

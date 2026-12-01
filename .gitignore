@@ -35,3 +35,6 @@ next-env.d.ts
 # Research with unpublished (Book VI draft) material: Drive only, never in the public repo
 content/vallalar-letters-research.md
 content/tamil-tradition-letters-research.md
+
+# iPhone build (scripts/build-ios.mjs)
+/.ios-build-aside

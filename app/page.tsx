@@ -2,6 +2,7 @@ import { getAllLessons } from "@/lib/lessons";
 import { getAllSigns } from "@/lib/signs";
 import HomePath from "@/components/HomePath";
 import OfferedBy from "@/components/OfferedBy";
+import NativeRouteFix from "@/components/NativeRouteFix";
 
 /**
  * Home screen (server component). Loads every lesson from /content/lessons
@@ -56,6 +57,7 @@ export default function HomePage() {
       </section>
 
       <OfferedBy placement="home-footer" />
+      <NativeRouteFix />
 
     </main>
   );

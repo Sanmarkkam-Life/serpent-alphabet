@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { captureInstallPrompt } from "@/lib/install";
+import { IS_NATIVE_APP } from "@/lib/native";
 
 /**
  * Registers the service worker in production builds only — a SW caching
@@ -14,6 +15,8 @@ export default function ServiceWorkerRegister() {
   useEffect(() => {
     if (
       process.env.NODE_ENV !== "production" ||
+      IS_NATIVE_APP || // the iPhone app has every file built in
+
       typeof navigator === "undefined" ||
       !("serviceWorker" in navigator)
     ) {

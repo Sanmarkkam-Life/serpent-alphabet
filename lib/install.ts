@@ -1,5 +1,7 @@
 "use client";
 
+import { IS_NATIVE_APP } from "@/lib/native";
+
 /**
  * Installing TamiLearn on the home screen.
  *
@@ -64,6 +66,7 @@ export async function promptInstall(): Promise<boolean> {
 
 /** Already running as an installed app. */
 export function isInstalled(): boolean {
+  if (IS_NATIVE_APP) return true; // the App Store app is installed by definition
   if (typeof window === "undefined") return false;
   const standaloneIOS = (navigator as Navigator & { standalone?: boolean }).standalone === true;
   return standaloneIOS || window.matchMedia?.("(display-mode: standalone)").matches === true;

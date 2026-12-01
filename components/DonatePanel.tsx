@@ -10,6 +10,7 @@ import {
   type Interval,
   type Placement,
 } from "@/lib/giving";
+import { IS_NATIVE_APP } from "@/lib/native";
 
 /**
  * The donate panel: a sheet that slides up over the current screen.
@@ -197,14 +198,26 @@ export default function DonatePanel({ open, placement, onClose }: DonatePanelPro
             <button
               type="button"
               disabled={amount === null}
-              onClick={() => setStep("pay")}
+              onClick={() => {
+                if (IS_NATIVE_APP) {
+                  // App Store rule 3.2.2: in the iPhone app, gifts are made
+                  // in Safari, on the full Donorbox page, not inside the app.
+                  window.open(
+                    donorboxUrl({ amount: amount ?? DEFAULT_AMOUNT, interval, placement, embed: false }),
+                    "_blank",
+                  );
+                  onClose();
+                  return;
+                }
+                setStep("pay");
+              }}
               className="inline-flex min-h-[52px] w-full items-center justify-center rounded-blob bg-serpent px-6 py-3 font-ui text-lg font-extrabold text-forest-deep shadow-node transition-all duration-150 hover:bg-serpent-deep active:translate-y-1 active:shadow-none disabled:opacity-50"
             >
               {amount === null ? "Choose an amount" : `Donate €${amount}${monthly ? " monthly" : ""}`}
             </button>
 
             <p className="text-center font-ui text-xs leading-relaxed text-forest-soft">
-              Card · Apple Pay · Google Pay · PayPal. Secure form by Donorbox,
+              Card · Apple Pay · Google Pay · PayPal. {IS_NATIVE_APP ? "Opens Donorbox in Safari," : "Secure form by Donorbox,"}
               official receipt by email.{monthly ? " Cancel monthly giving anytime." : ""}
             </p>
           </div>

@@ -1,0 +1,11 @@
+{
+  "appId": "org.sanmarkkamlife.tamilearn",
+  "appName": "TamiLearn",
+  "webDir": "out",
+  "backgroundColor": "#F5EFDF",
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#F5EFDF",
+    "scheme": "TamiLearn"
+  }
+}
