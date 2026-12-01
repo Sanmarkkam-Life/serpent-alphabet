@@ -12,7 +12,7 @@ workflows:
     max_build_duration: 60
     integrations:
       # Must match the key's name in Codemagic exactly (shared with Pocket).
-      app_store_connect: Sanmarkkam Life ASC
+      app_store_connect: Sanmarkkam Life App Store Connect
     environment:
       ios_signing:
         distribution_type: app_store
@@ -26,8 +26,8 @@ workflows:
         script: npm run build:ios
       - name: Build number (Codemagic's own counter, always increasing)
         script: |
-          cd ios/App
-          agvtool new-version -all $BUILD_NUMBER
+          sed -i '' -E "s/CURRENT_PROJECT_VERSION = [0-9]+;/CURRENT_PROJECT_VERSION = ${BUILD_NUMBER};/g" ios/App/App.xcodeproj/project.pbxproj
+          grep -m1 CURRENT_PROJECT_VERSION ios/App/App.xcodeproj/project.pbxproj
       - name: Signing profiles
         script: xcode-project use-profiles
       - name: Build the .ipa
@@ -77,4 +77,5 @@ workflows:
         credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
         track: internal
         # Internal testing only; production review is a separate, human step.
-        submit_as_draft: false
+        # Play keeps a first release as a draft until the store listing is complete.
+        submit_as_draft: true
