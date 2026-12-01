@@ -3,8 +3,8 @@
 Draft for human review. Paste into App Store Connect → TamiLearn → App Information / version page.
 
 ## Basics
-- **App name** (30 max): TamiLearn
-- **Subtitle** (30 max): Learn the Tamil alphabet (26)
+- **App name** (30 max): TamiLearn: Learn Tamil Letters (30). The home-screen name stays "TamiLearn".
+- **Subtitle** (30 max): Alphabet & Script for Kids (26)
 - **Bundle ID:** org.sanmarkkamlife.tamilearn
 - **SKU:** tamilearn-ios
 - **Primary category:** Education. **Secondary:** Reference.
@@ -19,7 +19,7 @@ Draft for human review. Paste into App Store Connect → TamiLearn → App Infor
 Meet the Serpent Alphabet: a friendly golden snake for every Tamil letter. Hear it, say it, trace it, remember it. Free, with no ads and no account.
 
 ## Description
-TamiLearn teaches you to read and write the Tamil alphabet, one friendly letter at a time.
+TamiLearn teaches you to read and write the Tamil alphabet, one friendly letter at a time. It is made for anyone learning Tamil: children and their parents, Tamil families living abroad who want to keep the script alive at home, and adults starting from zero.
 
 Every letter is a golden snake, curled into the shape of that letter. You meet the snake, hear the letter spoken by a real human voice, say it yourself, and trace its shape with your finger. Then you draw it from memory, and the snake becomes yours.
 
@@ -45,10 +45,14 @@ TamiLearn is offered freely by Sanmarkkam Life, a nonprofit that shares the teac
 
 Vallalar wrote that, said the way he said it, even small children will understand. We have tried to teach Tamil the same way.
 
-## Keywords (100 max, comma-separated, no spaces)
-tamil,alphabet,letters,learn tamil,script,writing,tracing,kids,language,india,sri lanka,vowels,read
+FROM THE SAME FAMILY
+• Pocket Sanmarkkam: Vallalar's teachings and books in your pocket, free.
+• KarunAI: ask questions about Vallalar's teachings at sanmarkkamlife.org/karunai.
 
-(99 characters. The app name and subtitle are already searched, so they are not repeated.)
+## Keywords (100 max, comma-separated, no spaces)
+writing,tracing,language,vowel,consonant,diaspora,children,uyir,mei,ezhuthu,beginner,parent,write
+
+(97 characters. Apple already searches the words of the name and subtitle (TamiLearn, learn, tamil, letters, alphabet, script, kids), so none is repeated. Singulars only: Apple matches plurals. "uyir", "mei" and "ezhuthu" catch searches by Tamil speakers typing in English.)
 
 ## What's New (version 1.0)
 The first version of TamiLearn on the App Store.
@@ -78,17 +82,29 @@ Contact: give the name, phone and email of the person Apple may call (the user f
 Apple lets only approved nonprofits take donations inside an app (guideline 3.2.1 vi). Others must send people to a website in Safari (3.2.2 iv). So in the iPhone app, "Donate" opens Donorbox in Safari, and the in-app Donorbox form is used only on the web. If Sanmarkkam Life is later approved by Apple as a nonprofit, this can change.
 
 ## Screenshot plan
-Apple needs at least 3 (up to 10) screenshots for the **6.9-inch iPhone** (1320 × 2868 portrait). Smaller iPhones reuse them.
-Make them from the web app in a browser sized 440 × 956 at 3× zoom (same pixels as the app), with real progress on a test device:
-1. **Home path:** the winding snake path with a few letters done. Caption: "A friendly snake for every Tamil letter"
-2. **Meet a letter:** the அ snake picture and letter. Caption: "Meet each letter as a golden snake"
-3. **Trace:** a letter half traced, with the next stroke shown. Caption: "Trace it stroke by stroke"
-4. **Say it:** the record-and-listen step. Caption: "Hear it, say it, hear yourself"
-5. **Compound letters:** a sign lesson (for example கா). Caption: "All 216 compound letters, sign by sign"
-6. **You mastered it!** screen. Caption: "Short reviews keep every letter with you"
-7. *(optional)* Vallalar's light card on அ. Caption: "Offered freely by Sanmarkkam Life"
+Apple needs 3–10 screenshots for the **6.9-inch iPhone** (1320 × 2868, portrait); smaller iPhones reuse them. Google Play takes the same images.
+The first three matter most: most people never swipe further. Each one has a short caption at the top (Nunito, forest green on cream, 2–5 words).
+1. **Home path** with a few letters done: "Learn Tamil letters, one snake at a time"
+2. **Meet a letter** (அ snake): "Every letter is a friendly snake"
+3. **Trace**, half done, next stroke shown: "Trace each letter with your finger"
+4. **Say it** (record and listen): "Hear it. Say it. Hear yourself."
+5. **Compound letters** (கா): "All 247 letters, step by step"
+6. **Review**: "Short reviews so you never forget"
+7. **For families**: a parent and child view is not possible in the app, so use the home path at a later stage: "For children, parents and adults"
+8. *(optional)* Vallalar's light card: "Free, no ads, offered by Sanmarkkam Life"
 
-Captions: Nunito, forest green on cream, as in the app. Claude can produce the raw screenshots in its browser; the user picks the final set.
+Raw screenshots: Claude makes them in a browser at 440 × 956 (×3). The user picks the final set.
+
+## Ratings
+In the iPhone and Android apps, the store's own rating dialog appears **once**, after the 5th completed lesson, a short moment after the celebration. Never after a review, never in the web app, never on a screen with a giving card (`lib/rating.ts`). Apple and Google limit it further themselves.
+
+## Cross-promotion (sister apps)
+- In the description: the "FROM THE SAME FAMILY" paragraph below.
+- In App Store Connect, nothing else is needed: apps from the same developer are listed together on the developer page.
+- In the app: the About TamiLearn page can later link to Pocket Sanmarkkam's store page once it has one (store links are not known before both apps are live).
+
+## Other languages (later step)
+Start with English (U.K.) only. Later, add listings in **Tamil**, then **French**, **German** and **Malay** (large Tamil diaspora in France, Germany, Malaysia and Singapore). Only the name, subtitle, keywords and screenshots' captions need translating at first. A Tamil listing must be checked by a Tamil speaker.
 
 ## Before submitting for review (checklist)
 - [x] 1024 px icon: the 512 artwork enlarged and sharpened (`assets/icon-only.png`). A true 1024 render would still be nicer.

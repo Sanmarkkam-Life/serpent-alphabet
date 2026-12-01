@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { LessonImage } from "@/components/ui";
 import GivingCard from "@/components/GivingCard";
+import { maybeAskForRating } from "@/lib/rating";
+import { loadProgress } from "@/lib/progress";
 import type { SnakeLevel } from "@/lib/levels";
 import type { TaskXp } from "@/lib/xp";
 import type { Lesson } from "@/lib/types";
@@ -131,6 +133,11 @@ export default function Celebration({
     );
     return () => window.clearTimeout(timer);
   }, []);
+
+  // Phone apps only: a gentle store rating request, once (see lib/rating.ts).
+  useEffect(() => {
+    void maybeAskForRating(summary.flavor, loadProgress().completed.length);
+  }, [summary.flavor]);
 
   const heading =
     summary.flavor === "testout"

@@ -4,7 +4,7 @@ Draft for human review. Paste into Play Console → TamiLearn → Grow → Store
 The description, promotional text and screenshot plan are shared with `app-store-listing.md`.
 
 ## Basics
-- **App name** (30 max): TamiLearn
+- **App name** (30 max): TamiLearn: Learn Tamil Letters (30)
 - **Package name:** org.sanmarkkamlife.tamilearn (can never change after the first upload)
 - **App or game:** App. **Free.** No ads, no in-app purchases.
 - **Category:** Education. **Tags:** Language learning, Education.
@@ -13,10 +13,46 @@ The description, promotional text and screenshot plan are shared with `app-store
 - **Privacy policy URL:** https://sanmarkkamlife.org/tamilearn-privacy/ (text in `store/privacy-policy.md`; page not published yet).
 
 ## Short description (80 max)
-Learn the Tamil alphabet: a friendly golden snake for every letter. Free, no ads. (79)
+Learn the Tamil alphabet and Tamil letters with friendly snakes. Free, no ads. (78)
 
 ## Full description (4000 max)
-Use the App Store description from `app-store-listing.md` unchanged. It has no Apple-specific words.
+Google ranks by the words in the description, so "Tamil alphabet", "Tamil letters", "learn Tamil", "Tamil script" and "write Tamil" each appear 3–5 times, in natural sentences.
+
+Learn the Tamil alphabet the gentle way. TamiLearn turns every Tamil letter into a friendly golden snake, so children, parents and adults can learn Tamil letters, read them and write them, one at a time.
+
+Made for everyone who wants to learn Tamil: children starting school, parents teaching at home, Tamil families abroad who want to keep the Tamil script alive, and adults beginning from zero.
+
+HOW YOU LEARN TAMIL LETTERS
+• Meet each letter of the Tamil alphabet as a golden snake
+• Hear it in a real human voice
+• Say it, record yourself and hear how you sound
+• Trace it with your finger, stroke by stroke, and learn to write Tamil
+• Draw it from memory, then read short Tamil words
+
+THE WHOLE TAMIL SCRIPT
+• 12 vowels (uyir), ஃ and 18 consonants (mei)
+• The pulli and all 216 compound letters (uyirmei), sign by sign
+• Grantha letters and Tamil numbers
+
+REMEMBER WHAT YOU LEARN
+Short reviews come back after 1 day, 3 days, 1 week and 2 weeks, so every Tamil letter stays with you.
+
+GENTLE BY DESIGN
+• Free, with no ads, no account and no tracking
+• Your progress stays on your phone
+• Works offline
+
+OFFERED FREELY
+TamiLearn is offered by Sanmarkkam Life, a nonprofit that shares the teachings of Vallalar (Ramalinga Adigal) on compassion for every living being. Vallalar wrote that, said the way he said it, even small children will understand. We have tried to teach the Tamil alphabet the same way.
+
+FROM THE SAME FAMILY
+• Pocket Sanmarkkam: Vallalar's teachings and books in your pocket, free.
+• KarunAI: ask questions about Vallalar's teachings at sanmarkkamlife.org/karunai.
+
+(Counts: "Tamil alphabet" 4, "Tamil letter(s)" 5, "learn Tamil" 4, "Tamil script" 3, "write Tamil" 2.)
+
+## Screenshots, ratings, cross-promotion, other languages
+Same plan as `app-store-listing.md` (same images and captions). Play also shows a **feature graphic** (below). Other languages later: Tamil first, then French, German, Malay.
 
 ## Graphics
 - **App icon:** 512 × 512 PNG: `public/icons/icon-512.png`.
