@@ -17,7 +17,7 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: org.sanmarkkamlife.tamilearn
-      node: 22
+      node: 24
       xcode: latest
     scripts:
       - name: Install packages
@@ -58,7 +58,7 @@ workflows:
       # (the Play service account shared with Pocket Sanmarkkam).
       groups:
         - google_play
-      node: 22
+      node: 24
       java: 21
     scripts:
       - name: Install packages
