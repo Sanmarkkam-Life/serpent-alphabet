@@ -44,3 +44,37 @@ workflows:
         submit_to_testflight: true
         # Never submits for App Store review: that is a separate, human step.
         submit_to_app_store: false
+
+  tamilearn-android-internal:
+    name: TamiLearn Android → Play internal testing
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      # Upload keystore stored in Codemagic (Team → Code signing identities →
+      # Android keystores) under this reference name. Never in this repo.
+      android_signing:
+        - tamilearn_upload
+      # Variable group in Codemagic holding GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+      # (the Play service account shared with Pocket Sanmarkkam).
+      groups:
+        - google_play
+      node: 22
+      java: 21
+    scripts:
+      - name: Install packages
+        script: npm ci
+      - name: Build the static app and copy it into the Android project
+        script: npm run build:android
+      - name: Build the signed AAB (versionCode = $BUILD_NUMBER)
+        script: |
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+        # Internal testing only; production review is a separate, human step.
+        submit_as_draft: false

@@ -217,7 +217,7 @@ export default function DonatePanel({ open, placement, onClose }: DonatePanelPro
             </button>
 
             <p className="text-center font-ui text-xs leading-relaxed text-forest-soft">
-              Card · Apple Pay · Google Pay · PayPal. {IS_NATIVE_APP ? "Opens Donorbox in Safari," : "Secure form by Donorbox,"}
+              Card · Apple Pay · Google Pay · PayPal. {IS_NATIVE_APP ? "Opens Donorbox in your browser," : "Secure form by Donorbox,"}
               official receipt by email.{monthly ? " Cancel monthly giving anytime." : ""}
             </p>
           </div>
