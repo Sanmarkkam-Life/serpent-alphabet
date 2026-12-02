@@ -35,8 +35,8 @@ None. The app works the same in every country where it is available, with the sa
 
 5. THIRD-PARTY MATERIAL AND RIGHTS
 - Fonts: Nunito and Noto Sans Tamil, both under the SIL Open Font License 1.1, which allows bundling in apps (https://openfontlicense.org).
-- Letter pictures (the snakes): made for Sanmarkkam Life with AI image tools (through ElevenLabs) under our nonprofit account; we own and publish them.
-- Voice recordings: recorded by our own team member for this app. A few placeholder sounds were made with ElevenLabs text-to-speech under a paid plan that allows commercial use.
+- Letter pictures (the snakes): made for Sanmarkkam Life with AI image tools (through ElevenLabs) under the free nonprofit account ElevenLabs gave us; we own and publish them.
+- Voice recordings: recorded by our own team member for this app. A few placeholder sounds were made with ElevenLabs text-to-speech under the free nonprofit account ElevenLabs gave Sanmarkkam Life.
 - Texts: the lessons are written by Sanmarkkam Life. Short quotations from Vallalar (Ramalinga Adigal, 1823–1874) come from books published by Sanmarkkam Life; the Tamil originals are in the public domain. The Tirukkural verse mentioned is a classical text in the public domain.
 - The Tamil alphabet itself is not protected material.
 
