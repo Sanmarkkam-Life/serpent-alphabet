@@ -37,6 +37,14 @@ THE WHOLE TAMIL SCRIPT
 REMEMBER WHAT YOU LEARN
 Short reviews come back after 1 day, 3 days, 1 week and 2 weeks, so every Tamil letter stays with you.
 
+THE HIDDEN SIDE OF TAMIL
+TamiLearn also opens the hidden side of the Tamil alphabet, the deeper story behind the Tamil letters:
+• Why the vowels are called soul letters (uyir) and the consonants body letters (mei), and how they join to make the 216 soul-body letters
+• Why அ stands first: the opening verse of the Tirukkural, and why Tamil numerals write 8 and 2 with அ and உ
+• ழ, the "jewel" sound that sits in the very name Tamil and that few languages share
+• Curiosities in every letter: how ஃ stands apart from both families, which letters never begin a word, and what the shapes hide
+• On eleven letters, a short note from the published writings of Vallalar (Ramalinga Adigal) on their inner meaning, each with its source, and a link to ask KarunAI more
+
 GENTLE BY DESIGN
 • Free, with no ads, no account and no tracking
 • Your progress stays on your phone

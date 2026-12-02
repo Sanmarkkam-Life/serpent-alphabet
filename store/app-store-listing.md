@@ -16,7 +16,7 @@ Draft for human review. Paste into App Store Connect → TamiLearn → App Infor
 - **Devices:** iPhone only (iPads run the iPhone version). This means only iPhone screenshots are needed.
 
 ## Promotional text (170 max)
-Meet the Serpent Alphabet: a friendly golden snake for every Tamil letter. Hear it, say it, trace it, remember it. Free, with no ads and no account.
+Learn every Tamil letter as a friendly golden snake, and discover the hidden meaning and curiosities behind each one. Free, no ads, no account.
 
 ## Description
 TamiLearn teaches you to read and write the Tamil alphabet, one friendly letter at a time. It is made for anyone learning Tamil: children and their parents, Tamil families living abroad who want to keep the script alive at home, and adults starting from zero.
@@ -35,6 +35,14 @@ HOW IT WORKS
 • Trace each letter stroke by stroke, then draw it from memory
 • Short reviews come back after 1 day, 3 days, 1 week and 2 weeks, so the letters stay with you
 
+THE HIDDEN SIDE OF TAMIL
+TamiLearn also opens the deeper story behind the letters:
+• Why the vowels are called soul letters (uyir) and the consonants body letters (mei), and how they join to make the 216 soul-body letters
+• Why அ stands first: the opening verse of the Tirukkural, and why Tamil numerals write 8 and 2 with அ and உ
+• ழ, the "jewel" sound that sits in the very name Tamil and that few languages share
+• Curiosities in every letter: how ஃ stands apart from both families, which letters never begin a word, and what the shapes hide
+• On eleven letters, a short note from the published writings of Vallalar (Ramalinga Adigal) on their inner meaning, each with its source, and a link to ask KarunAI more
+
 GENTLE BY DESIGN
 • No ads, no account, no tracking
 • Your progress stays on your phone
@@ -50,7 +58,7 @@ FROM THE SAME FAMILY
 • KarunAI: ask questions about Vallalar's teachings at sanmarkkamlife.org/karunai.
 
 ## Keywords (100 max, comma-separated, no spaces)
-writing,tracing,language,vowel,consonant,diaspora,children,uyir,mei,ezhuthu,beginner,parent,write
+writing,tracing,language,vowel,consonant,diaspora,children,uyir,mei,ezhuthu,beginner,parent,mystic
 
 (97 characters. Apple already searches the words of the name and subtitle (TamiLearn, learn, tamil, letters, alphabet, script, kids), so none is repeated. Singulars only: Apple matches plurals. "uyir", "mei" and "ezhuthu" catch searches by Tamil speakers typing in English.)
 
