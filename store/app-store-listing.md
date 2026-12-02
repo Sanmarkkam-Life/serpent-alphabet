@@ -12,7 +12,7 @@ Draft for human review. Paste into App Store Connect → TamiLearn → App Infor
 - **Copyright:** © 2026 Sanmarkkam Life
 - **Support URL:** https://sanmarkkamlife.org/tamilearn/
 - **Marketing URL:** https://sanmarkkamlife.org/tamilearn/
-- **Privacy policy URL:** https://sanmarkkamlife.org/tamilearn-privacy/ (text in `store/privacy-policy.md`; page not published yet).
+- **Privacy policy URL:** https://sanmarkkamlife.org/privacy/#tamilearn (TamiLearn section of the main privacy page, published 2 Dec 2026).
 - **Devices:** iPhone only (iPads run the iPhone version). This means only iPhone screenshots are needed.
 
 ## Promotional text (170 max)
