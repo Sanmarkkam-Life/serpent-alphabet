@@ -9,7 +9,7 @@ Do not resubmit until the user has the video link and says yes.
 
 ## Text to paste into Notes
 
-Screen recording (physical iPhone, latest iOS, from app launch): <VIDEO LINK>
+Screen recording: we are a small nonprofit and have no iPhone available to record on. No login is needed: open the app and tap அ (the first letter on the home path) to see the full lesson flow described below.
 
 1. PURPOSE, AUDIENCE AND VALUE
 TamiLearn is a free course that teaches the Tamil alphabet: how to recognise, say and write every Tamil letter. It is made by Sanmarkkam Life, a nonprofit. It is for children and their parents, Tamil families living abroad who want to keep the script alive at home, and adults starting from zero.
@@ -35,7 +35,7 @@ None. The app works the same in every country where it is available, with the sa
 
 5. THIRD-PARTY MATERIAL AND RIGHTS
 - Fonts: Nunito and Noto Sans Tamil, both under the SIL Open Font License 1.1, which allows bundling in apps (https://openfontlicense.org).
-- Letter pictures (the snakes): made for Sanmarkkam Life with AI image tools under our own paid accounts; we own and publish them.
+- Letter pictures (the snakes): made for Sanmarkkam Life with AI image tools (through ElevenLabs) under our nonprofit account; we own and publish them.
 - Voice recordings: recorded by our own team member for this app. A few placeholder sounds were made with ElevenLabs text-to-speech under a paid plan that allows commercial use.
 - Texts: the lessons are written by Sanmarkkam Life. Short quotations from Vallalar (Ramalinga Adigal, 1823–1874) come from books published by Sanmarkkam Life; the Tamil originals are in the public domain. The Tirukkural verse mentioned is a classical text in the public domain.
 - The Tamil alphabet itself is not protected material.
