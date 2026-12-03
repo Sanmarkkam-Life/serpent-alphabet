@@ -67,6 +67,8 @@ workflows:
         script: npm run build:android
       - name: Build the signed AAB (versionCode = $BUILD_NUMBER)
         script: |
+          # Old plugin uses proguard-android.txt, which Gradle 9 refuses.
+          sed -i "" "s/proguard-android.txt/proguard-android-optimize.txt/" node_modules/@capacitor-community/in-app-review/android/build.gradle
           cd android
           chmod +x gradlew
           ./gradlew bundleRelease
