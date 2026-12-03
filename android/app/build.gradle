@@ -13,7 +13,7 @@ android {
     defaultConfig {
         applicationId "org.sanmarkkamlife.tamilearn"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode (System.getenv("BUILD_NUMBER") ?: "1") as Integer
+        versionCode((System.getenv("BUILD_NUMBER") ?: "1").toInteger())
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
