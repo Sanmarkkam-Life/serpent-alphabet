@@ -56,8 +56,8 @@ workflows:
         - tamilearn_upload
       # Variable group in Codemagic holding GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
       # (the Play service account shared with Pocket Sanmarkkam).
-      groups:
-        - google_play
+#      groups:
+#        - google_play
       node: 24
       java: 21
     scripts:
@@ -72,10 +72,11 @@ workflows:
           ./gradlew bundleRelease
     artifacts:
       - android/app/build/outputs/bundle/release/*.aab
-    publishing:
-      google_play:
-        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
-        track: internal
-        # Internal testing only; production review is a separate, human step.
-        # Play keeps a first release as a draft until the store listing is complete.
-        submit_as_draft: true
+    # Automatic Play upload is off until a Play service account exists (first upload is by hand).
+#    publishing:
+#      google_play:
+#        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+#        track: internal
+#        # Internal testing only; production review is a separate, human step.
+#        # Play keeps a first release as a draft until the store listing is complete.
+#        submit_as_draft: true
