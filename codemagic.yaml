@@ -47,7 +47,7 @@ workflows:
 
   tamilearn-android-internal:
     name: TamiLearn Android → Play internal testing
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
       # Upload keystore stored in Codemagic (Team → Code signing identities →
