@@ -18,7 +18,7 @@ export const DONATE_PAGE_URL = "https://sanmarkkamlife.org/donate/";
 export const KARUNAI_URL = "https://sanmarkkamlife.org/karunai/";
 /** Public Google Form where learners share ideas and offer help. */
 export const FEEDBACK_URL =
-  "https://docs.google.com/forms/d/1bUu1Z4Do8jY6qQ_W6i6eckS2zkYdYssPZnxfrUsSk6U/viewform";
+  "https://docs.google.com/forms/d/1tO71psSY8mVMGF3sr-zXThzxM3NzMZ8e16oh9_yfiTg/viewform";
 /** The Donorbox campaign the website's donate page uses. */
 export const DONORBOX_CAMPAIGN = "sanmarkkam-en-monthly";
 
