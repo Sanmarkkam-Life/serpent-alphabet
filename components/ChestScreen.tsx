@@ -23,13 +23,13 @@ const SHIELD_META: Record<ShieldType, ShieldMeta> = {
     type: "flawless",
     badge: "🛡️⚡",
     name: "Flawless Shield",
-    blurb: "Protects your flawless streak from one mistake.",
+    blurb: "Forgives one mistake: your count of steps without a mistake goes on.",
   },
   daily: {
     type: "daily",
     badge: "🛡️🔥",
     name: "Daily Shield",
-    blurb: "Protects your daily streak if you miss a day.",
+    blurb: "Forgives one missed day: your count of days in a row goes on.",
   },
 };
 
@@ -104,7 +104,7 @@ export default function ChestScreen({ onClaimShield }: ChestScreenProps) {
               Choose your shield
             </h1>
             <p className="font-ui text-sm font-semibold text-forest-soft">
-              Pick one to keep. Shields protect a streak from a single slip.
+              Pick one to keep. A shield keeps your count going after one mistake or one missed day.
             </p>
           </div>
           <div className="grid w-full grid-cols-2 gap-3">

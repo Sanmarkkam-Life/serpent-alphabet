@@ -55,7 +55,7 @@ export default function BodyLettersCard({
           <p>
             You have met the twelve{" "}
             <Term tamil="உயிர்" translit="uyir" meaning="the soul letters" />.
-            Now meet the eighteen{" "}
+            Now meet the eighteen body letters. Their Tamil name is{" "}
             <Term tamil="மெய்" translit="mei" meaning="the body" />.
           </p>
           <p>

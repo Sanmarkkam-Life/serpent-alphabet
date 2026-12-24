@@ -53,7 +53,7 @@ export default function AboutTamilCard() {
           <p>
             Vallalar (Ramalinga Adigal), the great sage whose light guides this path,
             honored Tamil as the language closest to the soul&apos;s own
-            expression. He wrote all 5,818 verses of Thiru Arutpa in Tamil,
+            expression. He wrote the whole Thiru Arutpa, more than 7,000 verses, in Tamil,
             choosing it as the vessel for the highest truths he knew.
           </p>
           <p>
@@ -81,7 +81,7 @@ export default function AboutTamilCard() {
                 <Term
                   tamil="உயிர்மெய்"
                   translit="uyirmei"
-                  meaning="the living"
+                  meaning="soul and body together"
                 />
               </li>
               <li>

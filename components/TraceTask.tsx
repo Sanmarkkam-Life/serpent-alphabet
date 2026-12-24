@@ -628,7 +628,7 @@ export default function TraceTask({
       <div className="mb-3 text-center">
         {isRedeeming && (
           <p className="mx-auto mb-2 inline-block rounded-full bg-wisdom-soft px-3 py-1 font-ui text-xs font-bold text-wisdom-deep">
-            Redemption round: steady does it
+            Second chance: go slowly and calmly
           </p>
         )}
         {fromMemory ? (
@@ -705,7 +705,7 @@ export default function TraceTask({
         <div className="mt-3 flex justify-center">
           {peekSecondsLeft > 0 ? (
             <p className="rounded-full bg-wisdom-soft px-4 py-2 font-ui text-sm font-bold text-wisdom-deep">
-              Look closely… hiding in {peekSecondsLeft}
+              Look closely… seconds left: {peekSecondsLeft}
             </p>
           ) : !peekUsed ? (
             <button

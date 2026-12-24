@@ -546,7 +546,7 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
           aria-live="polite"
         >
           <span className="flex-1 font-ui text-sm font-bold text-wisdom-deep">
-            🛡️ Daily Shield used! Your 🔥 streak is safe.
+            🛡️ Daily Shield used! Your 🔥 days in a row are safe.
           </span>
           <button
             type="button"
@@ -578,7 +578,7 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
             {streakCount >= 1 && (
               <span
                 className="whitespace-nowrap"
-                aria-label={`${streakCount} day streak`}
+                aria-label={`Days in a row: ${streakCount}`}
               >
                 🔥 {streakCount}
               </span>
@@ -586,7 +586,7 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
             {flawlessStreak >= 1 && (
               <span
                 className="whitespace-nowrap"
-                aria-label={`Flawless streak: ${flawlessStreak}`}
+                aria-label={`Steps in a row without a mistake: ${flawlessStreak}`}
               >
                 ⚡ {flawlessStreak}
               </span>

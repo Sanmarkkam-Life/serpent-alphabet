@@ -14,7 +14,7 @@ export interface SnakeLevel {
 export const SNAKE_LEVELS: readonly SnakeLevel[] = [
   { threshold: 0, name: "Hatchling", emoji: "🥚" },
   { threshold: 150, name: "Grass Snake", emoji: "🌱" },
-  { threshold: 400, name: "Viper", emoji: "🐍" },
+  { threshold: 400, name: "Tree Snake", emoji: "🐍" },
   { threshold: 800, name: "Cobra", emoji: "👑" },
   { threshold: 1500, name: "Naga", emoji: "✨" },
 ];

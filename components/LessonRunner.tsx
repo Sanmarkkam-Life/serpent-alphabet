@@ -85,7 +85,7 @@ type Mode = "normal" | "review";
 type TestOutStep = "trace" | "recognize";
 
 const FAIL_MESSAGES: Record<TaskType, string> = {
-  learn: "Oops! The snake lost its place. One more look!",
+  learn: "Oops! The snake got confused. Look once more!",
   pronounce: "Almost! Your snake wants one more try",
   trace: "The snake slipped! Try again",
   recognize: "Not that one. Look again!",
@@ -93,7 +93,7 @@ const FAIL_MESSAGES: Record<TaskType, string> = {
   name: "Not that snake. Remember its name and look again!",
 };
 
-const GENERIC_FAIL_MESSAGE = "Oops! The snake lost its place. One more look!";
+const GENERIC_FAIL_MESSAGE = "Oops! The snake got confused. Look once more!";
 
 function failMessageFor(type: TaskType | null): string {
   return type === null ? GENERIC_FAIL_MESSAGE : FAIL_MESSAGES[type];
@@ -493,7 +493,7 @@ export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) 
                 ? "bg-red-100 text-red-600"
                 : "bg-serpent-soft text-forest-deep"
             }`}
-            aria-label={`Flawless streak: ${streakResetFlash ? 0 : flawlessStreak}`}
+            aria-label={`Steps in a row without a mistake: ${streakResetFlash ? 0 : flawlessStreak}`}
           >
             ⚡ {streakResetFlash ? 0 : flawlessStreak}
           </span>
@@ -527,7 +527,7 @@ export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) 
           aria-live="polite"
         >
           <div className="animate-pop-in rounded-full bg-wisdom-soft px-4 py-2 text-center font-ui text-sm font-extrabold text-wisdom-deep">
-            🛡️ Flawless Shield used! Streak saved.
+            🛡️ Flawless Shield used! Your count goes on.
           </div>
         </div>
       )}
@@ -571,7 +571,9 @@ export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) 
         <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 pb-8">
           <div className="mb-3 flex justify-center">
             <span className="inline-flex items-center gap-1 rounded-full border border-sage-300 bg-sage-100 px-4 py-1.5 font-ui text-sm font-bold text-forest">
-              Test-out: {testOutStep === "trace" ? "1" : "2"} of 2
+              {testOutStep === "trace"
+                ? "Quick test to skip this lesson: step 1 of 2"
+                : "Quick test to skip this lesson: step 2 of 2"}
             </span>
           </div>
           {testOutStep === "trace" ? (
@@ -599,7 +601,7 @@ export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) 
           {redeeming && (
             <div className="mb-3 flex justify-center">
               <span className="inline-flex items-center gap-1 rounded-full border border-wisdom bg-wisdom-soft px-4 py-1.5 font-ui text-sm font-bold text-wisdom-deep">
-                Redemption: pass twice in a row!
+                Second chance: get it right twice in a row!
               </span>
             </div>
           )}

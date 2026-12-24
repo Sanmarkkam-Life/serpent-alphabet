@@ -141,7 +141,7 @@ export default function Celebration({
 
   const heading =
     summary.flavor === "testout"
-      ? "Tested out. Respect."
+      ? "You passed the test. Very well done!"
       : summary.flavor === "review"
         ? "Review complete. Still sharp!"
         : "You mastered it!";
@@ -230,13 +230,13 @@ export default function Celebration({
             </div>
             {summary.flawlessStreak >= 1 && (
               <div className="flex items-center justify-between font-ui text-xs text-forest-soft">
-                <span>Flawless streak</span>
+                <span>Steps in a row without a mistake</span>
                 <span className="font-bold">⚡ {summary.flawlessStreak}</span>
               </div>
             )}
             {summary.dailyStreak >= 1 && (
               <div className="flex items-center justify-between font-ui text-xs text-forest-soft">
-                <span>Daily streak</span>
+                <span>Days in a row</span>
                 <span className="font-bold">🔥 {summary.dailyStreak}</span>
               </div>
             )}
@@ -244,8 +244,7 @@ export default function Celebration({
           {summary.levelUp !== null && (
             <div className="mt-4 animate-pop-in rounded-2xl bg-wisdom-soft px-4 py-3 text-center">
               <span className="font-ui text-base font-extrabold text-wisdom-deep">
-                {summary.levelUp.emoji} You&apos;ve grown into a{" "}
-                {summary.levelUp.name}!
+                {summary.levelUp.emoji} A new level: {summary.levelUp.name}!
               </span>
             </div>
           )}

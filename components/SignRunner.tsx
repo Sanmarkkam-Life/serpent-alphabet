@@ -429,7 +429,7 @@ function Feedback({
   return (
     <div className="flex w-full flex-col gap-2" role="status" aria-live="polite">
       <p className={`font-ui text-base font-extrabold ${ok ? "text-forest" : "text-red-700"}`}>
-        {ok ? "Well done!" : `Not quite. It is ${answer}. It will come back.`}
+        {ok ? "Well done!" : `Not quite. It is ${answer}. We will ask you this one again later.`}
       </p>
       <Button fullWidth onClick={onNext}>
         Continue

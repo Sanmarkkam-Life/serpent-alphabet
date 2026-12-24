@@ -21,7 +21,7 @@ describe("snake levels", () => {
     expect(levelForXp(149).name).toBe("Hatchling");
     expect(levelForXp(150).name).toBe("Grass Snake");
     expect(levelForXp(399).name).toBe("Grass Snake");
-    expect(levelForXp(400).name).toBe("Viper");
+    expect(levelForXp(400).name).toBe("Tree Snake");
     expect(levelForXp(800).name).toBe("Cobra");
     expect(levelForXp(1499).name).toBe("Cobra");
     expect(levelForXp(1500).name).toBe("Naga");
@@ -39,6 +39,6 @@ describe("snake levels", () => {
     expect(levelUpBetween(100, 120)).toBeNull();
     expect(levelUpBetween(150, 160)).toBeNull(); // already there
     // Crossing two thresholds at once reports the highest.
-    expect(levelUpBetween(100, 450)?.name).toBe("Viper");
+    expect(levelUpBetween(100, 450)?.name).toBe("Tree Snake");
   });
 });

@@ -29,7 +29,7 @@ export default function AboutAppCard() {
           <p>
             TamiLearn is made by {ORG_NAME}, a registered European nonprofit
             that shares the teachings of Vallalar (Ramalinga Adigal,
-            1823–1874): compassion for every living being.
+            born 1823): compassion for every living being.
           </p>
           <p>
             Vallalar wrote in Tamil. Learning its letters opens the door to his
