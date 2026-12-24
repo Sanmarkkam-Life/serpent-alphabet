@@ -25,7 +25,7 @@ Every letter is a golden snake, curled into the shape of that letter. You meet t
 
 WHAT YOU LEARN
 • All 12 vowels, ஃ and the 18 consonants
-• The pulli and all 216 compound letters (உயிர்மெய்), sign by sign
+• The pulli (the dot that removes the vowel) and all 216 compound letters (உயிர்மெய்), one vowel sign at a time
 • The Grantha letters and the Tamil numbers
 • Short words you can already read with the letters you know
 
@@ -33,7 +33,7 @@ HOW IT WORKS
 • Hear each letter in a human voice
 • Record yourself and hear how you sound
 • Trace each letter stroke by stroke, then draw it from memory
-• Short reviews come back after 1 day, 3 days, 1 week and 2 weeks, so the letters stay with you
+• Short practice sessions repeat the letters after 1 day, 3 days, 1 week and 2 weeks, so you remember them
 
 THE HIDDEN SIDE OF TAMIL
 TamiLearn also opens the deeper story behind the letters:
@@ -41,17 +41,17 @@ TamiLearn also opens the deeper story behind the letters:
 • Why அ stands first: the opening verse of the Tirukkural, and why Tamil numerals write 8 and 2 with அ and உ
 • ழ, the "jewel" sound that sits in the very name Tamil and that few languages share
 • Curiosities in every letter: how ஃ stands apart from both families, which letters never begin a word, and what the shapes hide
-• On eleven letters, a short note from the published writings of Vallalar (Ramalinga Adigal) on their inner meaning, each with its source, and a link to ask KarunAI more
+• In the lessons of eleven letters of the alphabet: a short note on the letter's inner meaning, from the published writings of Vallalar (Ramalinga Adigal), with its source, and a link to ask KarunAI more
 
-GENTLE BY DESIGN
+SIMPLE AND PRIVATE
 • No ads, no account, no tracking
 • Your progress stays on your phone
 • Works offline, so you can learn anywhere
 
 OFFERED FREELY
-TamiLearn is offered freely by Sanmarkkam Life, a nonprofit that shares the teachings of Vallalar (Ramalinga Adigal) on compassion for every living being. A few letters carry a short note from his published writings, with the source.
+TamiLearn is offered freely by Sanmarkkam Life, a nonprofit that shares the teachings of Vallalar (Ramalinga Adigal) on compassion for every living being. A few lessons include a short note from his published writings, with the source.
 
-Vallalar wrote that, said the way he said it, even small children will understand. We have tried to teach Tamil the same way.
+Vallalar said that even small children will understand what is explained the way he explained it. We have tried to teach Tamil the same way.
 
 FROM THE SAME FAMILY
 • Pocket Sanmarkkam: Vallalar's teachings and books in your pocket, free.
@@ -97,7 +97,7 @@ The first three matter most: most people never swipe further. Each one has a sho
 3. **Trace**, half done, next stroke shown: "Trace each letter with your finger"
 4. **Say it** (record and listen): "Hear it. Say it. Hear yourself."
 5. **Compound letters** (கா): "All 247 letters, step by step"
-6. **Review**: "Short reviews so you never forget"
+6. **Review**: "Short practice, so you never forget"
 7. **For families**: a parent and child view is not possible in the app, so use the home path at a later stage: "For children, parents and adults"
 8. *(optional)* Vallalar's light card: "Free, no ads, offered by Sanmarkkam Life"
 

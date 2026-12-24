@@ -31,11 +31,11 @@ HOW YOU LEARN TAMIL LETTERS
 
 THE WHOLE TAMIL SCRIPT
 • 12 vowels (uyir), ஃ and 18 consonants (mei)
-• The pulli and all 216 compound letters (uyirmei), sign by sign
+• The pulli (the dot that removes the vowel) and all 216 compound letters (uyirmei), one vowel sign at a time
 • Grantha letters and Tamil numbers
 
 REMEMBER WHAT YOU LEARN
-Short reviews come back after 1 day, 3 days, 1 week and 2 weeks, so every Tamil letter stays with you.
+Short practice sessions repeat the letters after 1 day, 3 days, 1 week and 2 weeks, so you remember every Tamil letter.
 
 THE HIDDEN SIDE OF TAMIL
 TamiLearn also opens the hidden side of the Tamil alphabet, the deeper story behind the Tamil letters:
@@ -43,15 +43,15 @@ TamiLearn also opens the hidden side of the Tamil alphabet, the deeper story beh
 • Why அ stands first: the opening verse of the Tirukkural, and why Tamil numerals write 8 and 2 with அ and உ
 • ழ, the "jewel" sound that sits in the very name Tamil and that few languages share
 • Curiosities in every letter: how ஃ stands apart from both families, which letters never begin a word, and what the shapes hide
-• On eleven letters, a short note from the published writings of Vallalar (Ramalinga Adigal) on their inner meaning, each with its source, and a link to ask KarunAI more
+• In the lessons of eleven letters of the alphabet: a short note on the letter's inner meaning, from the published writings of Vallalar (Ramalinga Adigal), with its source, and a link to ask KarunAI more
 
-GENTLE BY DESIGN
+SIMPLE AND PRIVATE
 • Free, with no ads, no account and no tracking
 • Your progress stays on your phone
 • Works offline
 
 OFFERED FREELY
-TamiLearn is offered by Sanmarkkam Life, a nonprofit that shares the teachings of Vallalar (Ramalinga Adigal) on compassion for every living being. Vallalar wrote that, said the way he said it, even small children will understand. We have tried to teach the Tamil alphabet the same way.
+TamiLearn is offered by Sanmarkkam Life, a nonprofit that shares the teachings of Vallalar (Ramalinga Adigal) on compassion for every living being. Vallalar said that even small children will understand what is explained the way he explained it. We have tried to teach the Tamil alphabet the same way.
 
 FROM THE SAME FAMILY
 • Pocket Sanmarkkam: Vallalar's teachings and books in your pocket, free.
