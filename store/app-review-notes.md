@@ -31,13 +31,13 @@ Three buttons open web pages in Safari, outside the app:
 - "Ask KarunAI" (on some letters) → sanmarkkamlife.org/karunai, our own website.
 
 4. REGIONAL DIFFERENCES
-None. The app works the same in every country where it is available, with the same content, in English with Tamil letters. It is not offered in China mainland.
+None. The app works the same in every country where it is available, with the same content. It is not offered in China mainland.
 
 5. THIRD-PARTY MATERIAL AND RIGHTS
 - Fonts: Nunito and Noto Sans Tamil, both under the SIL Open Font License 1.1, which allows bundling in apps (https://openfontlicense.org).
 - Letter pictures (the snakes): made for Sanmarkkam Life with AI image tools (through ElevenLabs) under the free nonprofit account ElevenLabs gave us; we own and publish them.
 - Voice recordings: recorded by our own team member for this app. A few placeholder sounds were made with ElevenLabs text-to-speech under the free nonprofit account ElevenLabs gave Sanmarkkam Life.
-- Texts: the lessons are written by Sanmarkkam Life. Short quotations from Vallalar (Ramalinga Adigal, 1823–1874) come from books published by Sanmarkkam Life; the Tamil originals are in the public domain. The Tirukkural verse mentioned is a classical text in the public domain.
+- Texts: the lessons are written by Sanmarkkam Life. Short quotations from Vallalar (Ramalinga Adigal, born 1823) come from books published by Sanmarkkam Life; the Tamil originals are in the public domain. The Tirukkural verse mentioned is a classical text in the public domain.
 - The Tamil alphabet itself is not protected material.
 
 ---
