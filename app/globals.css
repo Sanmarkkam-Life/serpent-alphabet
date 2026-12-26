@@ -9,6 +9,11 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Set by langScript (lib/locales.ts) until the texts are in the reader's language. */
+  .lang-wait body {
+    visibility: hidden;
+  }
+
   body {
     @apply bg-cream text-forest font-ui antialiased;
     /* Stop rubber-band overscroll from feeling like a broken page. */

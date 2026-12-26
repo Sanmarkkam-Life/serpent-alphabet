@@ -4,12 +4,15 @@ import Link from "next/link";
 import { useState } from "react";
 import DonatePanel from "@/components/DonatePanel";
 import VallalarQuote from "@/components/VallalarQuote";
-import { FEEDBACK_URL, ORG_NAME, ORG_URL } from "@/lib/giving";
+import LanguageChoice from "@/components/LanguageChoice";
+import { FEEDBACK_URL, ORG_NAME } from "@/lib/giving";
+import { useI18n } from "@/lib/i18n";
 
 /**
  * About TamiLearn: who offers the app, why, and the permanent place to give.
  */
 export default function AboutAppCard() {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   return (
@@ -20,64 +23,51 @@ export default function AboutAppCard() {
           <img src="/brand/sanmarkkam-life.png" alt="" width={48} height={48} />
           <div>
             <p className="font-ui text-xs font-extrabold uppercase tracking-widest text-wisdom-deep">
-              Offered by
+              {t("about.offeredBy")}
             </p>
             <h1 className="font-ui text-2xl font-extrabold text-forest">{ORG_NAME}</h1>
           </div>
         </div>
         <div className="mt-4 space-y-3 font-ui text-base leading-relaxed text-forest">
-          <p>
-            TamiLearn is made by {ORG_NAME}, a registered European nonprofit
-            that shares the teachings of Vallalar (Ramalinga Adigal,
-            born 1823): compassion for every living being.
-          </p>
-          <p>
-            Vallalar wrote in Tamil. Learning its letters opens the door to his
-            words in their own language. The Serpent Alphabet gives every letter
-            a friendly snake, so the shapes stay with you.
-          </p>
-          <p className="font-semibold">TamiLearn is free for everyone, and it always will be.</p>
+          <p>{t("about.p1")}</p>
+          <p>{t("about.p2")}</p>
+          <p className="font-semibold">{t("about.p3")}</p>
         </div>
         <VallalarQuote
-          lines={[
-            "Vallalar’s test of a true explanation, and the spirit of TamiLearn: “Said the way I have said it, even small children will understand.”",
-          ]}
-          source="The Great Teaching (Perupadesam) 1.4.12"
+          lines={[t("about.quote")]}
+          source={t("about.quoteSource")}
         />
         <a
-          href={ORG_URL}
+          href={t("url.org")}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-4 inline-block font-ui text-sm font-bold text-forest underline underline-offset-4"
         >
-          Visit sanmarkkamlife.org →
+          {t("about.visit")} →
         </a>
       </div>
 
       <div className="rounded-blob border-l-4 border-wisdom bg-wisdom-soft p-6 shadow-leaf">
-        <h2 className="font-ui text-lg font-extrabold text-wisdom-deep">Keep TamiLearn free</h2>
+        <h2 className="font-ui text-lg font-extrabold text-wisdom-deep">{t("about.giveTitle")}</h2>
         <p className="mt-2 font-ui text-base leading-relaxed text-forest">
-          If TamiLearn helped you, a gift of any size keeps it free for the next
-          learner and supports free food, publications and centres. A monthly
-          gift helps us most; a one-time gift is just as welcome.
+          {t("about.giveText")}
         </p>
         <button
           type="button"
           onClick={() => setOpen(true)}
           className="mt-4 inline-flex min-h-[52px] w-full items-center justify-center rounded-blob bg-serpent px-6 py-3 font-ui text-lg font-extrabold text-forest-deep shadow-node transition-all duration-150 hover:bg-serpent-deep active:translate-y-1 active:shadow-none"
         >
-          Donate
+          {t("give.donate")}
         </button>
         <p className="mt-2 text-center font-ui text-xs text-forest-soft">
-          100% of every gift serves the mission.
+          {t("about.giveNote")}
         </p>
       </div>
 
       <div className="rounded-blob bg-cream-soft p-6 shadow-leaf">
-        <h2 className="font-ui text-lg font-extrabold text-forest">Help us improve</h2>
+        <h2 className="font-ui text-lg font-extrabold text-forest">{t("about.ideaTitle")}</h2>
         <p className="mt-2 font-ui text-base leading-relaxed text-forest">
-          What confused you? What would you love to see next? Native Tamil
-          speakers and teachers: we would love your help with sounds and texts.
+          {t("about.ideaText")}
         </p>
         <a
           href={FEEDBACK_URL}
@@ -85,15 +75,20 @@ export default function AboutAppCard() {
           rel="noopener noreferrer"
           className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center rounded-blob border-2 border-forest px-6 py-2.5 font-ui text-base font-extrabold text-forest"
         >
-          Share an idea ↗
+          {t("about.idea")} ↗
         </a>
+      </div>
+
+      <div className="rounded-blob bg-cream-soft p-6 text-center shadow-leaf">
+        <h2 className="mb-3 font-ui text-lg font-extrabold text-forest">{t("app.language")}</h2>
+        <LanguageChoice />
       </div>
 
       <Link
         href="/"
         className="flex min-h-[48px] items-center justify-center font-ui text-base font-bold text-forest underline underline-offset-4"
       >
-        Back to the path
+        {t("app.back")}
       </Link>
 
       <DonatePanel open={open} placement="about-app" onClose={() => setOpen(false)} />

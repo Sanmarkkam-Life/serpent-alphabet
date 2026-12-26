@@ -14,6 +14,8 @@ import {
 import { VOWEL_IDS, isConsonantId, isVowelId } from "@/lib/sections";
 import { dueLessonIds } from "@/lib/review";
 import { localDateString } from "@/lib/streak";
+import { useI18n } from "@/lib/i18n";
+import { phoneticOf, signName } from "@/lib/lessonText";
 
 /**
  * The winding jungle trail of lesson nodes on the home screen.
@@ -114,6 +116,8 @@ function LessonNode({
   lesson: HomePathLesson;
   status: NodeStatus;
 }) {
+  const { t } = useI18n();
+  const about = { n: lesson.order, sound: lesson.phonetic };
   const circle = (
     <span className={`${CIRCLE_BASE} ${CIRCLE_BY_STATUS[status]}`}>
       <span aria-hidden="true">{lesson.glyph}</span>
@@ -138,7 +142,7 @@ function LessonNode({
 
   const label = (
     <span
-      className={`mt-1.5 text-center font-ui text-sm font-bold ${LABEL_BY_STATUS[status]}`}
+      className={`relative z-10 mt-1.5 rounded-lg bg-cream text-center font-ui text-sm font-bold ${LABEL_BY_STATUS[status]}`}
       aria-hidden="true"
     >
       {lesson.phonetic}
@@ -151,8 +155,7 @@ function LessonNode({
         {circle}
         {label}
         <span className="sr-only">
-          Lesson {lesson.order}, {lesson.phonetic}. Locked: finish the step
-          before it to open it.
+          {t("home.lessonLocked", about)}
         </span>
       </div>
     );
@@ -164,8 +167,8 @@ function LessonNode({
       className="flex w-28 flex-col items-center"
       aria-label={
         status === "completed"
-          ? `Lesson ${lesson.order}, ${lesson.phonetic}. Completed, tap to review.`
-          : `Lesson ${lesson.order}, ${lesson.phonetic}. Start this lesson.`
+          ? t("home.lessonDone", about)
+          : t("home.lessonStart", about)
       }
     >
       {circle}
@@ -218,7 +221,7 @@ function IntroBadge({
 function IntroNodeLabel({ text }: { text: string }) {
   return (
     <span
-      className="mt-1.5 text-center font-ui text-sm font-bold text-wisdom-deep"
+      className="relative z-10 mt-1.5 rounded-lg bg-cream text-center font-ui text-sm font-bold text-wisdom-deep"
       aria-hidden="true"
     >
       {text}
@@ -231,24 +234,25 @@ function IntroNodeLabel({ text }: { text: string }) {
  * it unlocks the Soul Letters intro.
  */
 function TamilIntroNode({ viewed }: { viewed: boolean }) {
+  const { t } = useI18n();
   return (
     <Link
       href="/about"
       className="flex w-32 flex-col items-center"
       aria-label={
         viewed
-          ? "About Tamil. Read again."
-          : "About Tamil. Start here to begin the path."
+          ? t("home.aboutAgain")
+          : t("home.aboutStart")
       }
     >
       <IntroBadge icon="📖" viewed={viewed} wiggle={!viewed} />
-      <IntroNodeLabel text="About Tamil" />
+      <IntroNodeLabel text={t("home.about")} />
       {!viewed && (
         <span
           className="mt-1 rounded-full bg-serpent px-2.5 py-0.5 font-ui text-xs font-extrabold text-forest-deep"
           aria-hidden="true"
         >
-          Start here
+          {t("home.startHere")}
         </span>
       )}
     </Link>
@@ -266,13 +270,14 @@ function SoulLettersNode({
   unlocked: boolean;
   viewed: boolean;
 }) {
+  const { t } = useI18n();
   if (!unlocked) {
     return (
       <div className="flex w-32 flex-col items-center" aria-disabled="true">
         <IntroBadge icon="🪔" viewed={false} wiggle={false} locked />
-        <IntroNodeLabel text="The Soul Letters" />
+        <IntroNodeLabel text={t("home.soul")} />
         <span className="sr-only">
-          The Soul Letters. Locked: read About Tamil first.
+          {t("home.soulLocked")}
         </span>
       </div>
     );
@@ -283,12 +288,12 @@ function SoulLettersNode({
       className="flex w-32 flex-col items-center"
       aria-label={
         viewed
-          ? "The Soul Letters. Read again."
-          : "The Soul Letters. Open the first letter."
+          ? t("home.soulAgain")
+          : t("home.soulOpen")
       }
     >
       <IntroBadge icon="🪔" viewed={viewed} wiggle={!viewed} />
-      <IntroNodeLabel text="The Soul Letters" />
+      <IntroNodeLabel text={t("home.soul")} />
     </Link>
   );
 }
@@ -304,13 +309,14 @@ function BodyLettersNode({
   unlocked: boolean;
   viewed: boolean;
 }) {
+  const { t } = useI18n();
   if (!unlocked) {
     return (
       <div className="flex w-32 flex-col items-center" aria-disabled="true">
         <IntroBadge icon="🪷" viewed={false} wiggle={false} locked />
-        <IntroNodeLabel text="The Body Letters" />
+        <IntroNodeLabel text={t("home.body")} />
         <span className="sr-only">
-          The Body Letters. Locked: finish every vowel first.
+          {t("home.bodyLocked")}
         </span>
       </div>
     );
@@ -321,12 +327,12 @@ function BodyLettersNode({
       className="flex w-32 flex-col items-center"
       aria-label={
         viewed
-          ? "The Body Letters. Read again."
-          : "The Body Letters. Open the first consonant."
+          ? t("home.bodyAgain")
+          : t("home.bodyOpen")
       }
     >
       <IntroBadge icon="🪷" viewed={viewed} wiggle={!viewed} />
-      <IntroNodeLabel text="The Body Letters" />
+      <IntroNodeLabel text={t("home.body")} />
     </Link>
   );
 }
@@ -341,13 +347,14 @@ function SignNode({
   unlocked: boolean;
   done: boolean;
 }) {
+  const { t } = useI18n();
   if (!unlocked) {
     return (
       <div className="flex w-32 flex-col items-center" aria-disabled="true">
         <IntroBadge icon={sign.sign} viewed={false} wiggle={false} locked />
         <IntroNodeLabel text={sign.name} />
         <span className="sr-only">
-          {sign.name}. Locked: open The Body Letters first.
+          {t("home.signLocked", { name: sign.name })}
         </span>
       </div>
     );
@@ -356,7 +363,7 @@ function SignNode({
     <Link
       href={`/sign/${sign.id}`}
       className="flex w-32 flex-col items-center"
-      aria-label={`${sign.name}, the sign ${sign.sign}.${done ? " Practise again." : ""}`}
+      aria-label={t(done ? "home.signDone" : "home.sign", { name: sign.name, sign: sign.sign })}
     >
       <IntroBadge icon={sign.sign} viewed={done} wiggle={!done} />
       <IntroNodeLabel text={sign.name} />
@@ -372,7 +379,7 @@ function SectionLabel({ text, tamil }: { text: string; tamil?: string }) {
       <h2 className="font-ui text-xs font-extrabold uppercase tracking-widest text-forest-soft">
         {text}
         {tamil && (
-          <span className="ml-1.5 font-tamil text-sm normal-case text-forest">
+          <span lang="ta" className="ml-1.5 font-tamil text-sm normal-case text-forest">
             {tamil}
           </span>
         )}
@@ -388,12 +395,17 @@ interface TrailNode {
 }
 
 interface TrailSection {
+  key: string;
   label: string;
   tamil?: string;
   nodes: TrailNode[];
 }
 
-export default function HomePath({ lessons, signs = [] }: HomePathProps) {
+export default function HomePath({ lessons: allLessons, signs: allSigns = [] }: HomePathProps) {
+  const i18n = useI18n();
+  const { t, tn } = i18n;
+  const lessons = allLessons.map((l) => ({ ...l, phonetic: phoneticOf(l, i18n) }));
+  const signs = allSigns.map((s) => ({ ...s, name: signName(s, i18n) }));
   // Default (server-matching) state: no progress yet.
   const [progress, setProgress] = useState<Progress>(defaultProgress());
   const [dailyShieldSaved, setDailyShieldSaved] = useState(false);
@@ -412,6 +424,7 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
 
   const orderedIds = lessons.map((lesson) => lesson.id);
   const level = levelForXp(progress.xp);
+  const levelName = t(level.key);
   const { streakCount, flawlessStreak, shields } = progress;
   // Letters due for spaced review today (only after mount: dates are local).
   const dueLessons = loaded
@@ -474,7 +487,8 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
 
   const sections: TrailSection[] = [
     {
-      label: "About",
+      key: "about",
+      label: t("home.sectionAbout"),
       nodes: [
         { key: "about", el: <TamilIntroNode viewed={progress.tamilIntroViewed} /> },
         {
@@ -489,7 +503,8 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
       ],
     },
     {
-      label: "Vowels",
+      key: "vowels",
+      label: t("home.sectionVowels"),
       tamil: "உயிர்",
       nodes: vowelLessons.map((lesson) => ({
         key: lesson.id,
@@ -497,7 +512,8 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
       })),
     },
     {
-      label: "Consonants",
+      key: "consonants",
+      label: t("home.sectionConsonants"),
       tamil: "மெய்",
       nodes: [
         {
@@ -518,7 +534,8 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
     ...(signs.length > 0
       ? [
           {
-            label: "Compound letters",
+            key: "compounds",
+            label: t("home.sectionCompounds"),
             tamil: "உயிர்மெய்",
             nodes: signs.map((sign) => ({
               key: `sign-${sign.id}`,
@@ -537,7 +554,7 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
   ];
 
   return (
-    <div className="relative">
+    <section aria-label={t("home.path")} className="relative mt-8">
       {/* A daily shield saved the 🔥 streak while the learner was away. */}
       {dailyShieldSaved && (
         <div
@@ -546,12 +563,12 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
           aria-live="polite"
         >
           <span className="flex-1 font-ui text-sm font-bold text-wisdom-deep">
-            🛡️ Daily Shield used! Your 🔥 days in a row are safe.
+            {t("home.dailyShieldUsed")}
           </span>
           <button
             type="button"
             onClick={() => setDailyShieldSaved(false)}
-            aria-label="Dismiss"
+            aria-label={t("home.dismiss")}
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-wisdom-deep"
           >
             <span aria-hidden="true">✕</span>
@@ -563,13 +580,13 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
       <div className="mb-2 flex flex-wrap items-center justify-center gap-2">
         <span
           className="inline-flex items-center gap-1.5 rounded-full bg-sage-100 px-3.5 py-2 font-ui text-sm font-extrabold text-forest"
-          aria-label={`Level: ${level.name}`}
+          aria-label={t("home.level", { name: levelName })}
         >
           <span aria-hidden="true">{level.emoji}</span>
-          {level.name}
+          {levelName}
         </span>
         <span className="inline-flex items-center gap-1 rounded-full bg-sage-100 px-3.5 py-2 font-ui text-sm font-extrabold text-forest">
-          {progress.xp} XP
+          {t("app.xp", { n: progress.xp })}
         </span>
 
         {/* Both streaks, side by side, in one cluster (each hidden at 0). */}
@@ -578,7 +595,7 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
             {streakCount >= 1 && (
               <span
                 className="whitespace-nowrap"
-                aria-label={`Days in a row: ${streakCount}`}
+                aria-label={t("home.days", { n: streakCount })}
               >
                 🔥 {streakCount}
               </span>
@@ -586,7 +603,7 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
             {flawlessStreak >= 1 && (
               <span
                 className="whitespace-nowrap"
-                aria-label={`Steps in a row without a mistake: ${flawlessStreak}`}
+                aria-label={t("home.flawless", { n: flawlessStreak })}
               >
                 ⚡ {flawlessStreak}
               </span>
@@ -600,7 +617,7 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
             {shields.flawless >= 1 && (
               <span
                 className="whitespace-nowrap"
-                aria-label={`Flawless shields: ${shields.flawless}`}
+                aria-label={t("home.flawlessShields", { n: shields.flawless })}
               >
                 🛡️⚡ {shields.flawless}
               </span>
@@ -608,7 +625,7 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
             {shields.daily >= 1 && (
               <span
                 className="whitespace-nowrap"
-                aria-label={`Daily shields: ${shields.daily}`}
+                aria-label={t("home.dailyShields", { n: shields.daily })}
               >
                 🛡️🔥 {shields.daily}
               </span>
@@ -619,8 +636,8 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
         <button
           type="button"
           onClick={toggleMute}
-          aria-label={progress.mute ? "Unmute effects" : "Mute effects"}
-          title={progress.mute ? "Unmute effects" : "Mute effects"}
+          aria-label={t(progress.mute ? "app.unmute" : "app.mute")}
+          title={t(progress.mute ? "app.unmute" : "app.mute")}
           className="flex h-12 w-12 items-center justify-center rounded-full text-xl"
         >
           <span aria-hidden="true">{progress.mute ? "🔇" : "🔉"}</span>
@@ -632,19 +649,17 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
         <div className="mx-auto mb-4 max-w-md rounded-2xl border-2 border-serpent bg-serpent-soft px-4 py-3">
           <p className="font-ui text-sm font-extrabold text-forest-deep">
             <span aria-hidden="true">🔁</span>{" "}
-            {dueCount === 1
-              ? "1 lesson is ready for review"
-              : `${dueCount} lessons are ready for review`}
+            {tn("home.due", dueCount)}
           </p>
           <p className="mt-0.5 font-ui text-xs text-forest">
-            A quick review keeps each letter in your memory.
+            {t("home.dueText")}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             {dueLessons.map((lesson) => (
               <Link
                 key={lesson.id}
                 href={`/lesson/${lesson.id}`}
-                aria-label={`Review ${lesson.phonetic}`}
+                aria-label={t("home.review", { name: lesson.phonetic })}
                 className="flex h-12 min-w-[48px] items-center justify-center rounded-xl bg-cream-soft px-3 font-tamil text-2xl font-bold text-forest shadow-leaf"
               >
                 {lesson.glyph}
@@ -654,7 +669,7 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
               <Link
                 key={sign.id}
                 href={`/sign/${sign.id}`}
-                aria-label={`Review ${sign.name}`}
+                aria-label={t("home.review", { name: sign.name })}
                 className="flex h-12 min-w-[48px] items-center justify-center rounded-xl bg-cream-soft px-3 font-tamil text-2xl font-bold text-forest shadow-leaf"
               >
                 {sign.sign}
@@ -666,7 +681,7 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
 
       {/* The winding trail, grouped into labelled sections. */}
       {sections.map((section) => (
-        <section key={section.label} aria-label={section.label}>
+        <section key={section.key} aria-label={section.label}>
           <SectionLabel text={section.label} tamil={section.tamil} />
           {section.nodes.map((node, index) => {
             const slot = slotAt(index);
@@ -703,7 +718,7 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
                 🥚
               </span>
               <span className="mt-1.5 text-center font-ui text-xs font-semibold text-sage-400">
-                more letters on the way…
+                {t("home.more")}
               </span>
             </div>
           </div>
@@ -712,9 +727,9 @@ export default function HomePath({ lessons, signs = [] }: HomePathProps) {
 
       {lessons.length === 0 && (
         <p className="py-10 text-center font-ui text-sm font-semibold text-sage-500">
-          No lessons yet. The snake is still gathering letters.
+          {t("home.empty")}
         </p>
       )}
-    </div>
+    </section>
   );
 }

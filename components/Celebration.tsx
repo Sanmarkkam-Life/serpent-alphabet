@@ -8,6 +8,7 @@ import { loadProgress } from "@/lib/progress";
 import type { SnakeLevel } from "@/lib/levels";
 import type { TaskXp } from "@/lib/xp";
 import type { Lesson } from "@/lib/types";
+import { useI18n } from "@/lib/i18n";
 
 /**
  * Full-screen celebration once the mastery queue is empty. Confetti, a proud
@@ -84,27 +85,29 @@ const PRIMARY_BUTTON_CLASSES =
   "inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-blob bg-serpent px-6 py-3 font-ui text-lg font-bold text-forest-deep shadow-node transition-all duration-150 hover:bg-serpent-deep active:translate-y-1 active:shadow-none";
 
 function SummaryRow({ label, value }: { label: string; value: number }) {
+  const { t } = useI18n();
   if (value <= 0) return null;
   return (
     <div className="flex items-center justify-between font-ui text-sm text-forest">
       <span>{label}</span>
-      <span className="font-bold">+{value} XP</span>
+      <span className="font-bold">{t("app.xpPlus", { n: value })}</span>
     </div>
   );
 }
 
 /** Trim trailing zeros so 1.50 shows as 1.5 and 1.05 stays 1.05. */
-function formatMultiplier(m: number): string {
-  return m.toFixed(2).replace(/\.?0+$/, "");
+function formatMultiplier(m: number, locale: string): string {
+  return m.toLocaleString(locale, { maximumFractionDigits: 2 });
 }
 
 /** A streak-multiplier line (shown only when the multiplier is above 1.0). */
 function MultiplierRow({ label, multiplier }: { label: string; multiplier: number }) {
+  const { locale } = useI18n();
   return (
     <div className="flex items-center justify-between font-ui text-sm text-forest">
       <span>{label}</span>
       <span className="font-bold text-serpent-deep">
-        ×{formatMultiplier(multiplier)}
+        ×{formatMultiplier(multiplier, locale)}
       </span>
     </div>
   );
@@ -116,6 +119,7 @@ export default function Celebration({
   summary,
   onContinue,
 }: CelebrationProps) {
+  const { t, rich, locale } = useI18n();
   // Confetti is a brief burst: skipped entirely under prefers-reduced-motion,
   // and the whole layer unmounts once every piece has faded out, so nothing
   // ever piles up or lingers on screen.
@@ -141,10 +145,10 @@ export default function Celebration({
 
   const heading =
     summary.flavor === "testout"
-      ? "You passed the test. Very well done!"
+      ? t("done.testout")
       : summary.flavor === "review"
-        ? "Review complete. Still sharp!"
-        : "You mastered it!";
+        ? t("done.review")
+        : t("done.normal");
 
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden bg-cream">
@@ -177,7 +181,7 @@ export default function Celebration({
           <LessonImage
             src={lesson.image}
             glyph={lesson.glyph}
-            alt={`The proud snake of the Tamil letter ${lesson.glyph}`}
+            alt={t("done.imageAlt", { glyph: lesson.glyph })}
           />
         </div>
 
@@ -188,36 +192,40 @@ export default function Celebration({
           {/* The snake image above already shows the letter, so no big glyph
               here: it keeps Continue on screen without scrolling. */}
           <p className="text-balance font-ui text-base leading-relaxed text-forest-soft">
-            Your snake is coiled up with pride. The sound{" "}
-            <span className="font-extrabold text-serpent-deep">
-              {lesson.phonetic}
-            </span>{" "}
-            is yours now.
+            {rich(
+              "done.text",
+              { sound: lesson.phonetic },
+              {
+                s: (text) => (
+                  <span className="font-extrabold text-serpent-deep">{text}</span>
+                ),
+              },
+            )}
           </p>
         </div>
 
         {/* End-of-lesson XP summary */}
         <div className="w-full rounded-blob bg-cream-soft p-5 text-left shadow-leaf">
           <span className="font-ui text-lg font-extrabold text-forest">
-            XP earned
+            {t("done.xp")}
           </span>
           <div className="mt-3 space-y-1.5 border-t border-sage-200 pt-3">
-            <SummaryRow label="Base" value={summary.xp.base} />
-            <SummaryRow label="Combo bonus" value={summary.xp.comboBonus} />
-            <SummaryRow label="Time bonus" value={summary.xp.timeBonus} />
+            <SummaryRow label={t("done.base")} value={summary.xp.base} />
+            <SummaryRow label={t("done.combo")} value={summary.xp.comboBonus} />
+            <SummaryRow label={t("done.time")} value={summary.xp.timeBonus} />
             {summary.flawlessMultiplier > 1 && (
               <MultiplierRow
-                label="Flawless ⚡"
+                label={t("done.flawlessBonus")}
                 multiplier={summary.flawlessMultiplier}
               />
             )}
             {summary.dailyMultiplier > 1 && (
-              <MultiplierRow label="Daily 🔥" multiplier={summary.dailyMultiplier} />
+              <MultiplierRow label={t("done.dailyBonus")} multiplier={summary.dailyMultiplier} />
             )}
           </div>
           <div className="mt-2 flex items-baseline justify-between border-t border-sage-200 pt-3">
             <span className="font-ui text-lg font-extrabold text-forest">
-              Total
+              {t("done.total")}
             </span>
             <span className="font-ui text-2xl font-extrabold text-serpent-deep">
               +{summary.finalTotal}
@@ -225,18 +233,18 @@ export default function Celebration({
           </div>
           <div className="mt-3 flex flex-col gap-1.5">
             <div className="flex items-center justify-between font-ui text-xs text-forest-soft">
-              <span>Best combo</span>
-              <span className="font-bold">x{summary.bestCombo.toFixed(1)}</span>
+              <span>{t("done.bestCombo")}</span>
+              <span className="font-bold">x{summary.bestCombo.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span>
             </div>
             {summary.flawlessStreak >= 1 && (
               <div className="flex items-center justify-between font-ui text-xs text-forest-soft">
-                <span>Steps in a row without a mistake</span>
+                <span>{t("done.flawless")}</span>
                 <span className="font-bold">⚡ {summary.flawlessStreak}</span>
               </div>
             )}
             {summary.dailyStreak >= 1 && (
               <div className="flex items-center justify-between font-ui text-xs text-forest-soft">
-                <span>Days in a row</span>
+                <span>{t("done.days")}</span>
                 <span className="font-bold">🔥 {summary.dailyStreak}</span>
               </div>
             )}
@@ -244,7 +252,7 @@ export default function Celebration({
           {summary.levelUp !== null && (
             <div className="mt-4 animate-pop-in rounded-2xl bg-wisdom-soft px-4 py-3 text-center">
               <span className="font-ui text-base font-extrabold text-wisdom-deep">
-                {summary.levelUp.emoji} A new level: {summary.levelUp.name}!
+                {summary.levelUp.emoji} {t("done.level", { name: t(summary.levelUp.key) })}
               </span>
             </div>
           )}
@@ -257,14 +265,21 @@ export default function Celebration({
         <div className="flex w-full flex-col items-center gap-3">
           {nextLesson !== null ? (
             <p className="font-ui text-base font-bold text-forest">
-              Next up:{" "}
-              <span className="font-tamil text-xl">{nextLesson.glyph}</span> (
-              {nextLesson.phonetic})
+              {rich(
+                "done.next",
+                { glyph: nextLesson.glyph, sound: nextLesson.phonetic },
+                {
+                  ta: (text) => (
+                    <span lang="ta" className="font-tamil text-xl">
+                      {text}
+                    </span>
+                  ),
+                },
+              )}
             </p>
           ) : (
             <p className="text-balance font-ui text-base font-bold text-forest">
-              You&apos;ve traced every letter on the path so far. More coming
-              soon!
+              {t("done.last")}
             </p>
           )}
           <button
@@ -272,7 +287,7 @@ export default function Celebration({
             onClick={onContinue}
             className={PRIMARY_BUTTON_CLASSES}
           >
-            Continue
+            {t("app.continue")}
           </button>
         </div>
       </main>

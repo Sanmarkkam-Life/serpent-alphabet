@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Celebration, { type LessonSummary } from "@/components/Celebration";
 import ChestScreen from "@/components/ChestScreen";
 import LearnTask from "@/components/LearnTask";
@@ -53,6 +53,8 @@ import {
   type TaskXp,
 } from "@/lib/xp";
 import type { Lesson, MasteryTask, TaskType } from "@/lib/types";
+import { useI18n, type Key } from "@/lib/i18n";
+import { localLesson, phoneticOf } from "@/lib/lessonText";
 
 /**
  * The heart of the app: drives the pure mastery queue, remounts each task
@@ -84,26 +86,34 @@ type View =
 type Mode = "normal" | "review";
 type TestOutStep = "trace" | "recognize";
 
-const FAIL_MESSAGES: Record<TaskType, string> = {
-  learn: "Oops! The snake got confused. Look once more!",
-  pronounce: "Almost! Your snake wants one more try",
-  trace: "The snake slipped! Try again",
-  recognize: "Not that one. Look again!",
-  draw: "Almost! Look at the shape, then draw it again",
-  name: "Not that snake. Remember its name and look again!",
+const FAIL_MESSAGES: Record<TaskType, Key> = {
+  learn: "run.fail.learn",
+  pronounce: "run.fail.pronounce",
+  trace: "run.fail.trace",
+  recognize: "run.fail.recognize",
+  draw: "run.fail.draw",
+  name: "run.fail.name",
 };
 
-const GENERIC_FAIL_MESSAGE = "Oops! The snake got confused. Look once more!";
-
-function failMessageFor(type: TaskType | null): string {
-  return type === null ? GENERIC_FAIL_MESSAGE : FAIL_MESSAGES[type];
+function failMessageFor(type: TaskType | null): Key {
+  return FAIL_MESSAGES[type ?? "learn"];
 }
 
 function testOutSessionKey(lessonId: string): string {
   return `serpent_testout_dismissed_${lessonId}`;
 }
 
-export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) {
+export default function LessonRunner({
+  lesson: content,
+  nextLesson: nextContent,
+}: LessonRunnerProps) {
+  const i18n = useI18n();
+  const { t } = i18n;
+  const lesson = useMemo(() => localLesson(content, i18n), [content, i18n]);
+  const nextLesson = nextContent && {
+    ...nextContent,
+    phonetic: phoneticOf(nextContent, i18n),
+  };
   // Named snakes get the extra snake-name recall round.
   const queueOptions = { includeName: lesson.snake_name !== null };
   const router = useRouter();
@@ -443,7 +453,7 @@ export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) 
         <Link
           href="/"
           className="flex min-h-[48px] items-center gap-1 rounded-blob pr-1 font-ui text-base font-bold text-forest"
-          aria-label="Back to the path"
+          aria-label={t("app.back")}
         >
           <svg
             width="20"
@@ -460,19 +470,19 @@ export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) 
               strokeLinejoin="round"
             />
           </svg>
-          <span>Path</span>
+          <span>{t("run.path")}</span>
         </Link>
 
         {mode === "review" && (
           <span className="rounded-full bg-wisdom-soft px-2.5 py-1 font-ui text-xs font-extrabold tracking-wide text-wisdom-deep">
-            REVIEW
+            {t("run.review")}
           </span>
         )}
 
         <div
           className="h-3 min-w-6 flex-1 overflow-hidden rounded-full bg-sage-200"
           role="progressbar"
-          aria-label="Lesson progress"
+          aria-label={t("run.progress")}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(progressFraction * 100)}
@@ -493,7 +503,7 @@ export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) 
                 ? "bg-red-100 text-red-600"
                 : "bg-serpent-soft text-forest-deep"
             }`}
-            aria-label={`Steps in a row without a mistake: ${streakResetFlash ? 0 : flawlessStreak}`}
+            aria-label={t("home.flawless", { n: streakResetFlash ? 0 : flawlessStreak })}
           >
             ⚡ {streakResetFlash ? 0 : flawlessStreak}
           </span>
@@ -503,16 +513,16 @@ export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) 
         <span
           key={lessonXp.total}
           className="animate-pop-in whitespace-nowrap rounded-full bg-sage-100 px-2.5 py-1 font-ui text-sm font-extrabold text-forest"
-          aria-label={`${lessonXp.total} XP earned this lesson`}
+          aria-label={t("run.xp", { n: lessonXp.total })}
         >
-          {lessonXp.total} XP
+          {t("app.xp", { n: lessonXp.total })}
         </span>
 
         <button
           type="button"
           onClick={toggleMute}
-          aria-label={muted ? "Unmute effects" : "Mute effects"}
-          title={muted ? "Unmute effects" : "Mute effects"}
+          aria-label={t(muted ? "app.unmute" : "app.mute")}
+          title={t(muted ? "app.unmute" : "app.mute")}
           className="flex h-12 w-12 items-center justify-center rounded-full text-xl"
         >
           <span aria-hidden="true">{muted ? "🔇" : "🔉"}</span>
@@ -527,7 +537,7 @@ export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) 
           aria-live="polite"
         >
           <div className="animate-pop-in rounded-full bg-wisdom-soft px-4 py-2 text-center font-ui text-sm font-extrabold text-wisdom-deep">
-            🛡️ Flawless Shield used! Your count goes on.
+            {t("run.shieldUsed")}
           </div>
         </div>
       )}
@@ -538,14 +548,13 @@ export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) 
             🐍
           </span>
           <h1 className="text-balance font-ui text-2xl font-extrabold text-forest">
-            {failMessageFor(failedType)}
+            {t(failMessageFor(failedType))}
           </h1>
           <p className="text-balance font-ui text-base leading-relaxed text-forest-soft">
-            You&apos;ll see that one again soon. Pass it twice in a row to
-            clear it.
+            {t("run.failText")}
           </p>
           <Button variant="primary" fullWidth onClick={() => setView("task")}>
-            Keep going
+            {t("run.keepGoing")}
           </Button>
         </main>
       )}
@@ -556,13 +565,13 @@ export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) 
             🐍
           </span>
           <h1 className="text-balance font-ui text-2xl font-extrabold text-forest">
-            Almost! Let&apos;s make it stick properly.
+            {t("run.missTitle")}
           </h1>
           <p className="text-balance font-ui text-base leading-relaxed text-forest-soft">
-            We&apos;ll walk the whole path for this letter together.
+            {t("run.missText")}
           </p>
           <Button variant="primary" fullWidth onClick={resumeFullLesson}>
-            Start the lesson
+            {t("run.startLesson")}
           </Button>
         </main>
       )}
@@ -571,9 +580,7 @@ export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) 
         <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 pb-8">
           <div className="mb-3 flex justify-center">
             <span className="inline-flex items-center gap-1 rounded-full border border-sage-300 bg-sage-100 px-4 py-1.5 font-ui text-sm font-bold text-forest">
-              {testOutStep === "trace"
-                ? "Quick test to skip this lesson: step 1 of 2"
-                : "Quick test to skip this lesson: step 2 of 2"}
+              {t("run.test", { n: testOutStep === "trace" ? 1 : 2 })}
             </span>
           </div>
           {testOutStep === "trace" ? (
@@ -601,7 +608,7 @@ export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) 
           {redeeming && (
             <div className="mb-3 flex justify-center">
               <span className="inline-flex items-center gap-1 rounded-full border border-wisdom bg-wisdom-soft px-4 py-1.5 font-ui text-sm font-bold text-wisdom-deep">
-                Second chance: get it right twice in a row!
+                {t("run.secondChance")}
               </span>
             </div>
           )}
@@ -612,7 +619,7 @@ export default function LessonRunner({ lesson, nextLesson }: LessonRunnerProps) 
               onClick={startTestOut}
               className="mx-auto mt-4 flex min-h-[48px] items-center justify-center px-4 font-ui text-base font-semibold text-forest-soft underline underline-offset-4"
             >
-              I already know this letter
+              {t("run.know")}
             </button>
           )}
         </main>

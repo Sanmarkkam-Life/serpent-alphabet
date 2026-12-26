@@ -24,6 +24,7 @@ import {
 } from "@/lib/trace";
 import { Button, Card } from "@/components/ui";
 import { playLetterDoneSound, playStrokeDoneSound } from "@/lib/sfx";
+import { useI18n } from "@/lib/i18n";
 import { DRAW_TIME_FACTOR, DRAW_TOLERANCE_FACTOR } from "@/lib/xp";
 
 /** Draw-from-memory: how long the one-time peek shows the guide. */
@@ -126,12 +127,13 @@ function drawCoveredGuide(
   }
 }
 
-/** Start dot, "start" label, and an arrowhead showing the initial direction. */
+/** Start dot, its label ("start"), and an arrowhead showing the initial direction. */
 function drawStartMarker(
   ctx: CanvasRenderingContext2D,
   guidePolyline: readonly PixelPoint[],
   canvasWidth: number,
   canvasHeight: number,
+  label: string,
 ): void {
   if (guidePolyline.length === 0) return;
   const start = guidePolyline[0];
@@ -175,10 +177,10 @@ function drawStartMarker(
   const labelX = Math.min(Math.max(start.x, 20), canvasWidth - 20);
   if (start.y + 30 <= canvasHeight) {
     ctx.textBaseline = "top";
-    ctx.fillText("start", labelX, start.y + 16);
+    ctx.fillText(label, labelX, start.y + 16);
   } else {
     ctx.textBaseline = "bottom";
-    ctx.fillText("start", labelX, start.y - 16);
+    ctx.fillText(label, labelX, start.y - 16);
   }
 }
 
@@ -192,6 +194,8 @@ export default function TraceTask({
   /** Draw-from-memory: hide the guide until the attempt ends. */
   fromMemory?: boolean;
 }) {
+  const { t, rich } = useI18n();
+  const startLabel = t("trace.start");
   const timeLimit = fromMemory
     ? Math.round(lesson.trace_time_limit * DRAW_TIME_FACTOR)
     : lesson.trace_time_limit;
@@ -309,9 +313,9 @@ export default function TraceTask({
     if (phaseRef.current !== "success") {
       const idx = msRef.current ? msRef.current.current : 0;
       const guide = strokesPx[idx] ?? strokesPx[0];
-      drawStartMarker(ctx, guide, w, h);
+      drawStartMarker(ctx, guide, w, h, startLabel);
     }
-  }, [lesson.trace_path, tolerance, fromMemory]);
+  }, [lesson.trace_path, tolerance, fromMemory, startLabel]);
 
   const stopTimer = useCallback(() => {
     if (rafRef.current !== null) {
@@ -595,7 +599,7 @@ export default function TraceTask({
             {lesson.glyph}
           </p>
           <p className="mt-4 font-ui text-base text-forest">
-            Trace path not yet recorded. Open Author Mode to add one.
+            {t("trace.noPath")}
           </p>
           {process.env.NODE_ENV === "development" && (
             <Link
@@ -615,7 +619,7 @@ export default function TraceTask({
             onPass();
           }}
         >
-          Continue
+          {t("app.continue")}
         </Button>
       </div>
     );
@@ -628,40 +632,40 @@ export default function TraceTask({
       <div className="mb-3 text-center">
         {isRedeeming && (
           <p className="mx-auto mb-2 inline-block rounded-full bg-wisdom-soft px-3 py-1 font-ui text-xs font-bold text-wisdom-deep">
-            Second chance: go slowly and calmly
+            {t("trace.secondChance")}
           </p>
         )}
         {fromMemory ? (
           <>
             <h2 className="font-ui text-2xl font-bold text-forest">
-              Draw it from memory
+              {t("trace.memoryTitle")}
             </h2>
             <p className="mx-auto mt-2 inline-block rounded-full bg-serpent px-4 py-1 font-ui text-lg font-bold text-forest-deep">
               {lesson.phonetic}
             </p>
             <p className="mt-2 font-ui text-sm text-forest-soft">
               {phase === "fail"
-                ? "Here is the letter. Study its shape, then try again."
+                ? t("trace.memoryFail")
                 : multiStroke
-                  ? "No guide this time. Start at the dot and draw each stroke, lifting between strokes."
-                  : "No guide this time. Start at the dot and draw the letter in one stroke."}
+                  ? t("trace.memoryStrokes")
+                  : t("trace.memoryOne")}
             </p>
           </>
         ) : (
           <>
             <h2 className="font-ui text-2xl font-bold text-forest">
-              Trace <span className="font-tamil">{lesson.glyph}</span>
+              {rich("trace.title", { glyph: lesson.glyph })}
             </h2>
             <p className="mt-1 font-ui text-sm text-forest-soft">
               {multiStroke
-                ? "Start at the dot and follow each stroke. Lift your finger between strokes."
-                : "Start at the dot and follow the snake's path in one stroke."}
+                ? t("trace.strokes")
+                : t("trace.one")}
             </p>
           </>
         )}
         {multiStroke && (
           <p className="mt-1 font-ui text-sm font-bold text-forest">
-            Stroke {Math.min(strokeIndex + 1, strokeCount)} of {strokeCount}
+            {t("trace.strokeOf", { n: Math.min(strokeIndex + 1, strokeCount), all: strokeCount })}
           </p>
         )}
       </div>
@@ -681,8 +685,8 @@ export default function TraceTask({
             className="touch-none-strict absolute inset-0 h-full w-full"
             aria-label={
               fromMemory
-                ? `Drawing canvas: draw the letter for ${lesson.phonetic}`
-                : `Tracing canvas for ${lesson.glyph}`
+                ? t("trace.canvasMemory", { sound: lesson.phonetic })
+                : t("trace.canvas", { glyph: lesson.glyph })
             }
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
@@ -705,7 +709,7 @@ export default function TraceTask({
         <div className="mt-3 flex justify-center">
           {peekSecondsLeft > 0 ? (
             <p className="rounded-full bg-wisdom-soft px-4 py-2 font-ui text-sm font-bold text-wisdom-deep">
-              Look closely… seconds left: {peekSecondsLeft}
+              {t("trace.peeking", { n: peekSecondsLeft })}
             </p>
           ) : !peekUsed ? (
             <button
@@ -713,11 +717,11 @@ export default function TraceTask({
               onClick={startPeek}
               className="rounded-full border-2 border-wisdom px-4 py-2 font-ui text-sm font-bold text-wisdom-deep"
             >
-              👁 Peek once ({PEEK_SECONDS} s)
+              👁 {t("trace.peek", { n: PEEK_SECONDS })}
             </button>
           ) : (
             <p className="font-ui text-xs font-semibold text-forest-soft">
-              Peek used. Now draw it from memory.
+              {t("trace.peekUsed")}
             </p>
           )}
         </div>
@@ -740,9 +744,9 @@ export default function TraceTask({
 
       <p className="mt-2 min-h-[1.25rem] text-center font-ui text-sm text-forest-soft">
         {phase === "tracing"
-          ? `${coveragePct}% traced`
+          ? t("trace.traced", { n: coveragePct })
           : phase === "success"
-            ? "Beautiful!"
+            ? t("trace.success")
             : " "}
       </p>
     </div>

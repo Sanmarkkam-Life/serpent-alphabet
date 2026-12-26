@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { ChestClaimResult, ShieldType } from "@/lib/progress";
+import { useI18n } from "@/lib/i18n";
 
 /**
  * A dedicated reward screen, shown after the summary only when a chest was
@@ -14,22 +15,16 @@ import type { ChestClaimResult, ShieldType } from "@/lib/progress";
 interface ShieldMeta {
   type: ShieldType;
   badge: string;
-  name: string;
-  blurb: string;
 }
 
 const SHIELD_META: Record<ShieldType, ShieldMeta> = {
   flawless: {
     type: "flawless",
     badge: "🛡️⚡",
-    name: "Flawless Shield",
-    blurb: "Forgives one mistake: your count of steps without a mistake goes on.",
   },
   daily: {
     type: "daily",
     badge: "🛡️🔥",
-    name: "Daily Shield",
-    blurb: "Forgives one missed day: your count of days in a row goes on.",
   },
 };
 
@@ -44,6 +39,7 @@ export interface ChestScreenProps {
 }
 
 export default function ChestScreen({ onClaimShield }: ChestScreenProps) {
+  const { t } = useI18n();
   const [state, setState] = useState<ChestState>("closed");
   const [claimed, setClaimed] = useState<{
     meta: ShieldMeta;
@@ -70,12 +66,12 @@ export default function ChestScreen({ onClaimShield }: ChestScreenProps) {
       {state === "closed" && (
         <>
           <h1 className="font-ui text-2xl font-extrabold text-wisdom-deep">
-            A treasure chest appeared!
+            {t("chest.title")}
           </h1>
           <button
             type="button"
             onClick={() => setState("choose")}
-            aria-label="Open the treasure chest"
+            aria-label={t("chest.openLabel")}
             className="flex w-full flex-col items-center gap-3 rounded-blob border-2 border-wisdom bg-wisdom-soft p-8 shadow-leaf transition-transform active:scale-95"
           >
             <span
@@ -85,7 +81,7 @@ export default function ChestScreen({ onClaimShield }: ChestScreenProps) {
               🎁
             </span>
             <span className="font-ui text-base font-semibold text-forest-soft">
-              Tap to open
+              {t("chest.open")}
             </span>
           </button>
         </>
@@ -101,10 +97,10 @@ export default function ChestScreen({ onClaimShield }: ChestScreenProps) {
           </span>
           <div className="flex flex-col gap-1">
             <h1 className="font-ui text-2xl font-extrabold text-wisdom-deep">
-              Choose your shield
+              {t("chest.choose")}
             </h1>
             <p className="font-ui text-sm font-semibold text-forest-soft">
-              Pick one to keep. A shield keeps your count going after one mistake or one missed day.
+              {t("chest.chooseText")}
             </p>
           </div>
           <div className="grid w-full grid-cols-2 gap-3">
@@ -115,17 +111,17 @@ export default function ChestScreen({ onClaimShield }: ChestScreenProps) {
                   key={key}
                   type="button"
                   onClick={() => pick(key)}
-                  aria-label={`${meta.name}. ${meta.blurb}`}
+                  aria-label={`${t(`chest.${key}.name`)}. ${t(`chest.${key}.text`)}`}
                   className="flex min-h-[150px] flex-col items-center justify-start gap-2 rounded-2xl border-2 border-sage-300 bg-cream-soft p-4 text-center transition-transform active:scale-95"
                 >
                   <span className="text-4xl" aria-hidden="true">
                     {meta.badge}
                   </span>
                   <span className="font-ui text-sm font-extrabold text-forest">
-                    {meta.name}
+                    {t(`chest.${key}.name`)}
                   </span>
                   <span className="font-ui text-xs font-semibold leading-snug text-forest-soft">
-                    {meta.blurb}
+                    {t(`chest.${key}.text`)}
                   </span>
                 </button>
               );
@@ -147,12 +143,12 @@ export default function ChestScreen({ onClaimShield }: ChestScreenProps) {
             role="status"
             aria-live="polite"
           >
-            {claimed.result === "max"
-              ? `Already at max. Your ${claimed.meta.name} stash is full!`
-              : `${claimed.meta.name} added to your inventory!`}
+            {t(claimed.result === "max" ? "chest.max" : "chest.added", {
+              name: t(`chest.${claimed.meta.type}.name`),
+            })}
           </p>
           <Link href="/" className={HOME_LINK_CLASSES}>
-            Back to the path
+            {t("app.back")}
           </Link>
         </>
       )}

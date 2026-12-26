@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button, LessonImage } from "@/components/ui";
 import type { Lesson } from "@/lib/types";
-import { KARUNAI_URL } from "@/lib/giving";
+import { useI18n } from "@/lib/i18n";
 
 /**
  * Learn task — the gentle introduction to a letter. Always passes: the
@@ -29,11 +29,12 @@ export interface TaskComponentProps {
  */
 function AskKarunAI({ glyph }: { glyph: string }) {
   const [copied, setCopied] = useState(false);
-  const question = `What does Vallalar teach about the Tamil letter ${glyph}?`;
+  const { t, rich } = useI18n();
+  const question = t("learn.question", { glyph });
   return (
     <div className="mt-3 border-t border-wisdom/30 pt-3">
       <a
-        href={KARUNAI_URL}
+        href={t("url.karunai")}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => {
@@ -44,19 +45,26 @@ function AskKarunAI({ glyph }: { glyph: string }) {
         }}
         className="font-ui text-sm font-bold text-forest underline underline-offset-4"
       >
-        Ask KarunAI about <span className="font-tamil">{glyph}</span> →
+        {rich("learn.ask", { glyph })} →
       </a>
       <p className="mt-1 font-ui text-xs text-forest-soft">
         {copied
-          ? "Question copied: paste it into KarunAI."
-          : `Ask: “${question}”`}
+          ? t("learn.copied")
+          : t("learn.askHint", { question })}
       </p>
     </div>
   );
 }
 
 export default function LearnTask({ lesson, onPass }: TaskComponentProps) {
+  const { t, rich, isDefault } = useI18n();
   const [imageFailed, setImageFailed] = useState(false);
+  const sound = { glyph: lesson.glyph, sound: lesson.phonetic };
+  const soundBadge = (
+    <span className="inline-block -rotate-2 rounded-full bg-serpent px-6 py-2 font-ui text-2xl font-extrabold text-forest-deep shadow-node">
+      {lesson.phonetic}
+    </span>
+  );
 
   const paragraphs = lesson.peculiarities
     .split("\n")
@@ -72,37 +80,45 @@ export default function LearnTask({ lesson, onPass }: TaskComponentProps) {
           <span className="font-tamil text-8xl font-bold leading-none text-forest">
             {lesson.glyph}
           </span>
-          <span className="inline-block -rotate-2 rounded-full bg-serpent px-6 py-2 font-ui text-2xl font-extrabold text-forest-deep shadow-node">
-            {lesson.phonetic}
-          </span>
+          {soundBadge}
         </div>
       ) : (
         <>
           <LessonImage
             src={lesson.image}
             glyph={lesson.glyph}
-            alt={`A friendly snake shaped like the Tamil letter ${lesson.glyph}, which sounds like ${lesson.phonetic}`}
+            alt={t("learn.imageAlt", sound)}
             onError={() => setImageFailed(true)}
           />
-          {/* The image carries the glyph and its sound visually; keep them for
-              screen readers without taking vertical space. */}
-          <span className="sr-only">
-            The letter {lesson.glyph}, pronounced {lesson.phonetic}
-          </span>
+          {isDefault ? (
+            // The image carries the glyph and its sound visually; keep them
+            // for screen readers without taking vertical space.
+            <span className="sr-only">{t("learn.letter", sound)}</span>
+          ) : (
+            // The sound painted in the pictures is for readers of the default
+            // language only, so any other language writes its own under them.
+            <div className="flex flex-col items-center gap-2 text-center">
+              {soundBadge}
+              <p className="font-ui text-xs font-semibold text-forest-soft">
+                {t("learn.pictureNote")}
+              </p>
+            </div>
+          )}
         </>
       )}
 
       {lesson.snake_name !== null && (
         <p className="text-center font-ui text-lg font-bold text-forest">
-          Meet{" "}
-          <span className="text-serpent-deep">{lesson.snake_name}</span>
-          {lesson.snake_name_meaning && (
-            <span className="font-semibold text-wisdom-deep">
-              {" "}
-              ({lesson.snake_name_meaning})
-            </span>
+          {rich(
+            lesson.snake_name_meaning ? "learn.meetMeaning" : "learn.meet",
+            { name: lesson.snake_name, meaning: lesson.snake_name_meaning ?? "" },
+            {
+              name: (text) => <span className="text-serpent-deep">{text}</span>,
+              meaning: (text) => (
+                <span className="font-semibold text-wisdom-deep">{text}</span>
+              ),
+            },
           )}
-          . Remember the name: it starts with this letter&apos;s sound.
         </p>
       )}
 
@@ -121,14 +137,14 @@ export default function LearnTask({ lesson, onPass }: TaskComponentProps) {
         <div className="rounded-blob border-l-4 border-wisdom bg-wisdom-soft p-5">
           <h2 className="mb-2 flex items-center gap-2 font-ui text-sm font-extrabold uppercase tracking-wide text-wisdom-deep">
             <span aria-hidden="true">🪔</span>
-            Vallalar&apos;s light
+            {t("app.light")}
           </h2>
           <p className="font-ui text-base font-medium italic leading-relaxed text-forest">
             {lesson.vallalar_note}
           </p>
           {lesson.vallalar_source && (
             <p className="mt-2 font-ui text-xs font-semibold text-wisdom-deep">
-              Source: {lesson.vallalar_source}
+              {t("app.source", { source: lesson.vallalar_source })}
             </p>
           )}
           <AskKarunAI glyph={lesson.glyph} />
@@ -137,7 +153,7 @@ export default function LearnTask({ lesson, onPass }: TaskComponentProps) {
 
       <div className="mt-auto pt-2">
         <Button variant="primary" fullWidth onClick={onPass}>
-          Continue
+          {t("app.continue")}
         </Button>
       </div>
     </div>

@@ -12,14 +12,11 @@
 import { CONSONANT_IDS, VOWEL_IDS } from "./sections";
 
 export const ORG_NAME = "Sanmarkkam Life";
-export const ORG_URL = "https://sanmarkkamlife.org/";
-export const DONATE_PAGE_URL = "https://sanmarkkamlife.org/donate/";
-/** KarunAI, the Vallalar guide on the website. */
-export const KARUNAI_URL = "https://sanmarkkamlife.org/karunai/";
+// The website's pages and the Donorbox forms of each language: `url.…` in /locales.
 /** Public Google Form where learners share ideas and offer help. */
 export const FEEDBACK_URL =
   "https://docs.google.com/forms/d/1tO71psSY8mVMGF3sr-zXThzxM3NzMZ8e16oh9_yfiTg/viewform";
-/** The Donorbox campaign the website's donate page uses. */
+/** The Donorbox campaign the website's donate page uses, where the language file names no other. */
 export const DONORBOX_CAMPAIGN = "sanmarkkam-en-monthly";
 
 export type Interval = "monthly" | "once";
@@ -33,28 +30,27 @@ export type Placement =
 
 export interface AmountOption {
   amount: number;
-  label: string;
-  /** Impact line, taken from the website's own donate page. */
-  impact: string;
+  /** Both are keys of /locales; the impact line is the website's own donate page. */
+  label: `donate.${5 | 20 | 50}.label`;
+  impact: `donate.${5 | 20 | 50}.impact`;
 }
 
 /** €1 is left out on purpose: fees take over a quarter of a €1 gift. */
 export const AMOUNT_OPTIONS: readonly AmountOption[] = [
   {
     amount: 5,
-    label: "Feed a Soul",
-    impact:
-      "Places an Emporium product, herbs or wholesome food, in hands that need it.",
+    label: "donate.5.label",
+    impact: "donate.5.impact",
   },
   {
     amount: 20,
-    label: "Keep the Light",
-    impact: "Keeps our free publications, satsangs and food service alive.",
+    label: "donate.20.label",
+    impact: "donate.20.impact",
   },
   {
     amount: 50,
-    label: "Open a Path",
-    impact: "Helps open new centres and carry the mission to new countries.",
+    label: "donate.50.label",
+    impact: "donate.50.impact",
   },
 ];
 
@@ -86,10 +82,12 @@ export function donorboxUrl(options: {
   interval: Interval;
   placement: Placement;
   embed: boolean;
+  campaign?: string;
 }): string {
+  const campaign = options.campaign || DONORBOX_CAMPAIGN;
   const base = options.embed
-    ? `https://donorbox.org/embed/${DONORBOX_CAMPAIGN}`
-    : `https://donorbox.org/${DONORBOX_CAMPAIGN}`;
+    ? `https://donorbox.org/embed/${campaign}`
+    : `https://donorbox.org/${campaign}`;
   const params = new URLSearchParams({
     amount: String(options.amount),
     default_interval: options.interval === "monthly" ? "m" : "o",

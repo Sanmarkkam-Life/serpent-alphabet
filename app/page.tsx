@@ -1,6 +1,7 @@
 import { getAllLessons } from "@/lib/lessons";
 import { getAllSigns } from "@/lib/signs";
 import HomePath from "@/components/HomePath";
+import T from "@/components/T";
 import OfferedBy from "@/components/OfferedBy";
 import NativeRouteFix from "@/components/NativeRouteFix";
 
@@ -30,7 +31,7 @@ export default function HomePage() {
           TamiLearn
         </h1>
         <p className="mt-1 font-ui text-sm font-semibold text-forest-soft">
-          The Serpent Alphabet: learn Tamil letters, one snake at a time.
+          <T k="app.tagline" />
         </p>
         {/* A quiet serpent squiggle to set the trail motif. */}
         <svg
@@ -49,12 +50,10 @@ export default function HomePage() {
         </svg>
       </header>
 
-      <section aria-label="Learning path" className="mt-8">
-        <HomePath
-          lessons={lessons}
-          signs={getAllSigns().map((s) => ({ id: s.id, sign: s.sign, name: s.name }))}
-        />
-      </section>
+      <HomePath
+        lessons={lessons}
+        signs={getAllSigns().map((s) => ({ id: s.id, sign: s.sign, name: s.name }))}
+      />
 
       <OfferedBy placement="home-footer" />
       <NativeRouteFix />

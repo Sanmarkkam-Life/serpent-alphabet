@@ -10,6 +10,7 @@ import {
   type RecordingHandle,
 } from "@/lib/audio";
 import type { Lesson } from "@/lib/types";
+import { useI18n, type Key } from "@/lib/i18n";
 
 /**
  * Pronounce task — hear the teacher say the letter, record yourself, compare,
@@ -34,6 +35,7 @@ export default function PronounceTask({
   onFail,
   isRedeeming,
 }: TaskComponentProps) {
+  const { t, rich } = useI18n();
   const [refStatus, setRefStatus] = useState<ReferenceStatus>("checking");
   const [refPlaying, setRefPlaying] = useState(false);
   const [hasPlayedReference, setHasPlayedReference] = useState(false);
@@ -41,7 +43,7 @@ export default function PronounceTask({
   const [recordingState, setRecordingState] = useState<RecordingState>("idle");
   const [recorded, setRecorded] = useState<RecordedAudio | null>(null);
   const [selfPlaying, setSelfPlaying] = useState(false);
-  const [note, setNote] = useState<string | null>(null);
+  const [note, setNote] = useState<Key | null>(null);
 
   const refAudioRef = useRef<HTMLAudioElement | null>(null);
   const selfAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -140,7 +142,7 @@ export default function PronounceTask({
       .catch(() => {
         if (mountedRef.current) {
           setSelfPlaying(false);
-          setNote("Your phone didn't play the recording back. Try once more.");
+          setNote("pronounce.playbackFailed");
         }
       });
   }, [recorded]);
@@ -192,7 +194,7 @@ export default function PronounceTask({
     } catch {
       if (mountedRef.current) {
         setRecordingState(recordedUrlRef.current ? "recorded" : "idle");
-        setNote("That take didn't record. Give it one more try.");
+        setNote("pronounce.recordFailed");
       }
     } finally {
       busyRef.current = false;
@@ -230,18 +232,21 @@ export default function PronounceTask({
       <div className="flex flex-col items-center gap-2 text-center">
         <span
           role="img"
-          aria-label={`Tamil letter, pronounced ${lesson.phonetic}`}
+          aria-label={t("pronounce.letter", { sound: lesson.phonetic })}
           className="animate-pop-in font-tamil text-7xl font-bold leading-none text-forest"
         >
           {lesson.glyph}
         </span>
         <span className="font-ui text-xl font-extrabold text-forest-soft">
-          sounds like{" "}
-          <span className="text-serpent-deep">{lesson.phonetic}</span>
+          {rich(
+            "pronounce.soundsLike",
+            { sound: lesson.phonetic },
+            { s: (text) => <span className="text-serpent-deep">{text}</span> },
+          )}
         </span>
         {!engaged && (
           <p className="font-ui text-sm font-medium text-forest-soft">
-            Listen first, then try it with your own voice.
+            {t("pronounce.listenFirst")}
           </p>
         )}
       </div>
@@ -249,7 +254,7 @@ export default function PronounceTask({
       {/* Teacher side */}
       <Card className="flex flex-col items-center gap-4 text-center">
         <h2 className="font-ui text-sm font-extrabold uppercase tracking-wide text-forest-soft">
-          {refStatus === "missing" ? "Say it aloud" : "Hear the teacher"}
+          {t(refStatus === "missing" ? "pronounce.sayAloud" : "pronounce.hearTeacher")}
         </h2>
 
         {refStatus === "checking" && (
@@ -263,7 +268,7 @@ export default function PronounceTask({
           <button
             type="button"
             onClick={playReference}
-            aria-label={`Play the teacher saying ${lesson.phonetic}`}
+            aria-label={t("pronounce.playTeacher", { sound: lesson.phonetic })}
             className="relative flex h-20 w-20 items-center justify-center rounded-full bg-serpent text-forest-deep shadow-node transition-all duration-150 hover:bg-serpent-deep active:translate-y-1 active:shadow-none"
           >
             {refPlaying && (
@@ -287,8 +292,10 @@ export default function PronounceTask({
               {lesson.phonetic}
             </span>
             <p className="font-ui text-base font-semibold text-forest">
-              Say it aloud: {lesson.phonetic}, the sound of{" "}
-              <span className="font-tamil font-bold">{lesson.glyph}</span>
+              {rich("pronounce.sayAloudText", {
+                sound: lesson.phonetic,
+                glyph: lesson.glyph,
+              })}
             </p>
           </div>
         )}
@@ -297,12 +304,12 @@ export default function PronounceTask({
       {/* Learner side */}
       <Card className="flex flex-col items-center gap-4 text-center">
         <h2 className="font-ui text-sm font-extrabold uppercase tracking-wide text-forest-soft">
-          Hear yourself
+          {t("pronounce.hearYourself")}
         </h2>
 
         {micFallback ? (
           <p className="font-ui text-base leading-relaxed text-forest">
-            No microphone? No problem. Practice aloud a few times.
+            {t("pronounce.noMic")}
           </p>
         ) : recordingState === "recording" ? (
           <button
@@ -314,7 +321,7 @@ export default function PronounceTask({
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-serpent-deep opacity-75" />
               <span className="relative inline-flex h-4 w-4 rounded-full bg-serpent-deep" />
             </span>
-            Recording… tap to stop
+            {t("pronounce.recording")}
           </button>
         ) : recorded ? (
           <>
@@ -336,7 +343,7 @@ export default function PronounceTask({
                     ▶
                   </span>
                   <span className="font-ui text-sm font-bold text-forest">
-                    Hear the teacher
+                    {t("pronounce.hearTeacher")}
                   </span>
                 </button>
               )}
@@ -352,7 +359,7 @@ export default function PronounceTask({
                   ▶
                 </span>
                 <span className="font-ui text-sm font-bold text-forest-deep">
-                  Hear yourself
+                  {t("pronounce.hearYourself")}
                 </span>
               </button>
             </div>
@@ -361,7 +368,7 @@ export default function PronounceTask({
               onClick={beginRecording}
               className="text-base"
             >
-              Record again
+              {t("pronounce.recordAgain")}
             </Button>
           </>
         ) : (
@@ -370,13 +377,13 @@ export default function PronounceTask({
               className="h-3 w-3 rounded-full bg-serpent-deep"
               aria-hidden="true"
             />
-            Record yourself
+            {t("pronounce.record")}
           </Button>
         )}
 
         {note && (
           <p className="font-ui text-sm font-semibold text-forest-soft">
-            {note}
+            {t(note)}
           </p>
         )}
       </Card>
@@ -386,15 +393,13 @@ export default function PronounceTask({
         <div className="mt-auto pt-2">
           <div className="flex animate-pop-in flex-col gap-3">
             <p className="text-center font-ui text-lg font-extrabold text-forest">
-              {isRedeeming
-                ? "One more clean match! Did you match the sound?"
-                : "Did you match the sound?"}
+              {t(isRedeeming ? "pronounce.matchAgain" : "pronounce.match")}
             </p>
             <Button variant="primary" fullWidth onClick={() => decide(true)}>
-              Yes, I matched it
+              {t("pronounce.yes")}
             </Button>
             <Button variant="secondary" fullWidth onClick={() => decide(false)}>
-              Let me try again
+              {t("pronounce.no")}
             </Button>
           </div>
         </div>

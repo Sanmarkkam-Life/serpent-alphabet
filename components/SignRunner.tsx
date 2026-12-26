@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Compound, Sign } from "@/lib/signs";
 import { Button, Card } from "@/components/ui";
 import TraceTask from "@/components/TraceTask";
 import { compoundAsLesson } from "@/lib/compoundLesson";
+import { useI18n } from "@/lib/i18n";
+import { localSign } from "@/lib/lessonText";
 import { feedbackFail, feedbackFanfare, feedbackPass } from "@/lib/sfx";
 import {
   addXp,
@@ -103,12 +105,15 @@ function play(
 }
 
 export default function SignRunner({
-  sign,
+  sign: content,
   vowelAudio,
 }: {
   sign: Sign;
   vowelAudio: string | null;
 }) {
+  const i18n = useI18n();
+  const { t, rich, isDefault } = i18n;
+  const sign = useMemo(() => localSign(content, i18n), [content, i18n]);
   const [queue, setQueue] = useState<Step[] | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [joined, setJoined] = useState(false);
@@ -171,22 +176,41 @@ export default function SignRunner({
       <Card className="flex flex-col items-center gap-4 text-center">
         <div className="font-tamil text-7xl font-bold text-forest">{sign.sign}</div>
         <h1 className="font-ui text-2xl font-extrabold text-forest">
-          You learned {sign.name.toLowerCase()}!
+          {t("sign.learned", {
+            name: isDefault
+              ? sign.name.toLowerCase()
+              : sign.name.charAt(0).toLowerCase() + sign.name.slice(1),
+          })}
         </h1>
         <p className="font-ui text-base text-forest-soft">
-          {sign.kind === "set" ? "You can read them now:" : "Every body letter can wear it now:"}{" "}
-          <span className="font-tamil text-forest">
-            {sign.compounds.slice(0, 4).map((c) => c.glyph).join(" ")} … {sign.compounds[sign.compounds.length - 1]?.glyph}
-          </span>
-          . +{xp} XP
+          {rich(
+            sign.kind === "set" ? "sign.canRead" : "sign.canWear",
+            {
+              letters: `${sign.compounds.slice(0, 4).map((c) => c.glyph).join(" ")} … ${sign.compounds[sign.compounds.length - 1]?.glyph}`,
+              xp: t("app.xpPlus", { n: xp }),
+            },
+            {
+              ta: (text) => (
+                <span lang="ta" className="font-tamil text-forest">
+                  {text}
+                </span>
+              ),
+            },
+          )}
         </p>
         <Link href="/" className="w-full">
-          <Button fullWidth>Back to the path</Button>
+          <Button fullWidth>{t("app.back")}</Button>
         </Link>
       </Card>
     );
   }
   if (!step) return null;
+
+  /** How to read the letters' spelling, where the language needs it said. */
+  const spellingNote =
+    sign.id === "numbers"
+      ? ""
+      : t(sign.id.startsWith("grantha") ? "sign.spellingNoteGrantha" : "sign.spellingNote");
 
   const tone = (value: string, correct: string) =>
     picked === null
@@ -202,7 +226,7 @@ export default function SignRunner({
       <div className="flex items-center gap-3">
         <Link
           href="/"
-          aria-label="Close lesson"
+          aria-label={t("sign.close")}
           className="flex h-12 w-12 items-center justify-center text-2xl text-forest-soft"
         >
           ✕
@@ -218,7 +242,7 @@ export default function SignRunner({
       {step.kind === "meet" && (
         <Card className="flex flex-col items-center gap-4 text-center">
           <p className="font-ui text-sm font-extrabold uppercase tracking-widest text-forest-soft">
-            A new sign
+            {t("sign.new")}
           </p>
           {sign.image ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -230,9 +254,17 @@ export default function SignRunner({
           <p className="font-ui text-base text-forest">{sign.costume}</p>
           {sign.vowelGlyph && (
           <p className="font-ui text-sm text-forest-soft">
-            It is the soul letter{" "}
-            <span className="font-tamil text-lg text-forest">{sign.vowelGlyph}</span> ({sign.sound})
-            giving life to a body letter.
+            {rich(
+              "sign.vowel",
+              { glyph: sign.vowelGlyph, sound: sign.sound },
+              {
+                ta: (text) => (
+                  <span lang="ta" className="font-tamil text-lg text-forest">
+                    {text}
+                  </span>
+                ),
+              },
+            )}
           </p>
           )}
           {(sign.irregular || sign.kind === "set" || sign.id === "pulli") && (
@@ -250,6 +282,9 @@ export default function SignRunner({
               ))}
             </div>
           )}
+          {spellingNote && (
+            <p className="font-ui text-xs leading-relaxed text-forest-soft">{spellingNote}</p>
+          )}
           {sign.kind === "sign" && (
           <div className="flex items-center gap-3 font-tamil text-5xl font-bold text-forest">
             <span>{sign.compounds[0]?.consonant}</span>
@@ -261,11 +296,11 @@ export default function SignRunner({
           )}
           {vowelAudio && (
             <Button variant="secondary" onClick={() => play(vowelAudio, audioRef)}>
-              🔊 Hear {sign.sound}
+              🔊 {t("sign.hear", { sound: sign.sound })}
             </Button>
           )}
           <Button fullWidth onClick={() => next(true)}>
-            Continue
+            {t("app.continue")}
           </Button>
         </Card>
       )}
@@ -273,10 +308,10 @@ export default function SignRunner({
       {step.kind === "build" && (
         <Card className="flex flex-col items-center gap-4 text-center">
           <p className="font-ui text-lg font-extrabold text-forest">
-            Build <span className="text-wisdom-deep">{step.target.translit}</span>
+            {rich("sign.build", { sound: step.target.translit }, { s: soundMark })}
           </p>
           <p className="font-ui text-sm text-forest-soft">
-            Pick the body letter, then join the sign.
+            {t("sign.buildText")}
           </p>
           <div className="flex items-center gap-3 font-tamil text-6xl font-bold text-forest">
             <span className="min-w-[64px]">
@@ -316,7 +351,7 @@ export default function SignRunner({
                 } else feedbackFail();
               }}
             >
-              Join
+              {t("sign.join")}
             </Button>
           ) : (
             <Feedback
@@ -331,7 +366,7 @@ export default function SignRunner({
       {step.kind === "trace" && (
         <div className="flex flex-col gap-2">
           <p className="text-center font-ui text-lg font-extrabold text-forest">
-            Trace <span className="font-tamil">{step.target.glyph}</span> ({step.target.translit})
+            {rich("sign.trace", { glyph: step.target.glyph, sound: step.target.translit })}
           </p>
           <TraceTask
             key={step.target.id}
@@ -349,18 +384,13 @@ export default function SignRunner({
       {step.kind === "hear" && (
         <Card className="flex flex-col items-center gap-4 text-center">
           <p className="font-ui text-lg font-extrabold text-forest">
-            {step.target.audio ? (
-              "Which letter do you hear?"
-            ) : (
-              <>
-                Which letter says{" "}
-                <span className="text-wisdom-deep">{step.target.translit}</span>?
-              </>
-            )}
+            {step.target.audio
+              ? t("sign.whichHear")
+              : rich("sign.whichSays", { sound: step.target.translit }, { s: soundMark })}
           </p>
           {step.target.audio && (
             <Button variant="secondary" onClick={() => play(step.target.audio, audioRef)}>
-              🔊 Play again
+              🔊 {t("sign.playAgain")}
             </Button>
           )}
           <div className="grid w-full grid-cols-2 gap-3">
@@ -388,10 +418,10 @@ export default function SignRunner({
       {step.kind === "read" && (
         <Card className="flex flex-col items-center gap-4 text-center">
           <p className="font-ui text-sm font-extrabold uppercase tracking-widest text-forest-soft">
-            Read a word
+            {t("sign.read")}
           </p>
           <div className="font-tamil text-6xl font-bold text-forest">{step.word}</div>
-          <p className="font-ui text-base text-forest-soft">What does it mean?</p>
+          <p className="font-ui text-base text-forest-soft">{t("sign.meaning")}</p>
           <div className="flex w-full flex-col gap-2">
             {step.options.map((m) => (
               <button
@@ -411,10 +441,18 @@ export default function SignRunner({
               onNext={() => next(picked === step.meaning)}
             />
           )}
+          {picked && t("sign.readNote") && (
+            <p className="font-ui text-xs leading-relaxed text-forest-soft">{t("sign.readNote")}</p>
+          )}
         </Card>
       )}
     </div>
   );
+}
+
+/** The sound asked for, set apart in a question. */
+function soundMark(text: string) {
+  return <span className="text-wisdom-deep">{text}</span>;
 }
 
 function Feedback({
@@ -426,13 +464,14 @@ function Feedback({
   answer: string;
   onNext: () => void;
 }) {
+  const { t } = useI18n();
   return (
     <div className="flex w-full flex-col gap-2" role="status" aria-live="polite">
       <p className={`font-ui text-base font-extrabold ${ok ? "text-forest" : "text-red-700"}`}>
-        {ok ? "Well done!" : `Not quite. It is ${answer}. We will ask you this one again later.`}
+        {ok ? t("sign.right") : t("sign.wrong", { answer })}
       </p>
       <Button fullWidth onClick={onNext}>
-        Continue
+        {t("app.continue")}
       </Button>
     </div>
   );

@@ -10,6 +10,7 @@ import {
   type Interval,
   type Placement,
 } from "@/lib/giving";
+import { useI18n } from "@/lib/i18n";
 import { IS_NATIVE_APP } from "@/lib/native";
 
 /**
@@ -29,6 +30,7 @@ export interface DonatePanelProps {
 type Step = "choose" | "pay";
 
 export default function DonatePanel({ open, placement, onClose }: DonatePanelProps) {
+  const { t, locale } = useI18n();
   const [step, setStep] = useState<Step>("choose");
   const [interval, setIntervalChoice] = useState<Interval>(DEFAULT_INTERVAL);
   const [preset, setPreset] = useState<number | null>(DEFAULT_AMOUNT);
@@ -56,6 +58,15 @@ export default function DonatePanel({ open, placement, onClose }: DonatePanelPro
   const customInvalid = preset === null && custom.trim() !== "" && customAmount === null;
   const selected = AMOUNT_OPTIONS.find((o) => o.amount === preset);
   const monthly = interval === "monthly";
+  const euro = amount === null ? "" : `€${amount.toLocaleString(locale)}`;
+  const formUrl = (embed: boolean) =>
+    donorboxUrl({
+      amount: amount ?? DEFAULT_AMOUNT,
+      interval,
+      placement,
+      embed,
+      campaign: t(monthly ? "url.donorboxMonthly" : "url.donorboxOnce"),
+    });
 
   const intervalButton = (value: Interval, label: string, note?: string) => {
     const active = interval === value;
@@ -104,17 +115,19 @@ export default function DonatePanel({ open, placement, onClose }: DonatePanelPro
               onClick={() => setStep("choose")}
               className="font-ui text-sm font-bold text-forest underline underline-offset-4"
             >
-              ← Back
+              ← {t("donate.back")}
             </button>
           )}
           <h2 id={titleId} className="flex-1 font-ui text-xl font-extrabold text-forest">
-            {step === "choose" ? "Donate to Sanmarkkam Life" : `Donate €${amount}${monthly ? " a month" : ""}`}
+            {step === "choose"
+              ? t("donate.heading")
+              : t(monthly ? "donate.headingMonthly" : "donate.headingOnce", { amount: euro })}
           </h2>
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={t("donate.close")}
             className="flex h-10 w-10 items-center justify-center rounded-full bg-cream-soft font-ui text-xl font-bold text-forest"
           >
             ×
@@ -124,16 +137,15 @@ export default function DonatePanel({ open, placement, onClose }: DonatePanelPro
         {step === "choose" ? (
           <div className="flex flex-col gap-4 overflow-y-auto px-5 pb-5">
             <p className="font-ui text-sm leading-relaxed text-forest-soft">
-              TamiLearn is free for everyone, offered in compassion. Your gift
-              keeps it free and carries Vallalar&apos;s compassion further.
+              {t("donate.intro")}
             </p>
 
-            <div className="flex gap-3" role="group" aria-label="How often">
-              {intervalButton("monthly", "Monthly", "Helps us most")}
-              {intervalButton("once", "Once")}
+            <div className="flex gap-3" role="group" aria-label={t("donate.howOften")}>
+              {intervalButton("monthly", t("donate.monthly"), t("donate.mostHelp"))}
+              {intervalButton("once", t("donate.once"))}
             </div>
 
-            <div className="mt-1 grid grid-cols-3 gap-3" role="group" aria-label="Amount">
+            <div className="mt-1 grid grid-cols-3 gap-3" role="group" aria-label={t("donate.amount")}>
               {AMOUNT_OPTIONS.map((o) => {
                 const active = preset === o.amount;
                 return (
@@ -151,7 +163,7 @@ export default function DonatePanel({ open, placement, onClose }: DonatePanelPro
                     €{o.amount}
                     {o.amount === DEFAULT_AMOUNT && (
                       <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-wisdom px-2 py-0.5 font-ui text-[10px] font-extrabold uppercase tracking-wide text-cream">
-                        Suggested
+                        {t("donate.suggested")}
                       </span>
                     )}
                   </button>
@@ -161,7 +173,7 @@ export default function DonatePanel({ open, placement, onClose }: DonatePanelPro
 
             <div>
               <label htmlFor={customId} className="font-ui text-sm font-bold text-forest">
-                Or your own amount
+                {t("donate.own")}
               </label>
               <div
                 className={`mt-1 flex items-center rounded-2xl border-2 bg-cream-soft px-3 ${
@@ -172,7 +184,7 @@ export default function DonatePanel({ open, placement, onClose }: DonatePanelPro
                 <input
                   id={customId}
                   inputMode="decimal"
-                  placeholder="Any amount"
+                  placeholder={t("donate.any")}
                   value={custom}
                   onFocus={() => setPreset(null)}
                   onChange={(e) => {
@@ -184,15 +196,15 @@ export default function DonatePanel({ open, placement, onClose }: DonatePanelPro
               </div>
               {customInvalid && (
                 <p className="mt-1 font-ui text-xs font-semibold text-serpent-deep">
-                  Enter a whole amount from €1 to €10,000.
+                  {t("donate.invalid")}
                 </p>
               )}
             </div>
 
             <p className="min-h-[2.5rem] rounded-2xl bg-wisdom-soft px-4 py-2.5 font-ui text-sm leading-snug text-forest">
               {selected
-                ? `${selected.label}: ${selected.impact}`
-                : "Every gift is received with the same gratitude, whatever its size."}
+                ? `${t(selected.label)}: ${t(selected.impact)}`
+                : t("donate.every")}
             </p>
 
             <button
@@ -202,10 +214,7 @@ export default function DonatePanel({ open, placement, onClose }: DonatePanelPro
                 if (IS_NATIVE_APP) {
                   // App Store rule 3.2.2: in the iPhone app, gifts are made
                   // in Safari, on the full Donorbox page, not inside the app.
-                  window.open(
-                    donorboxUrl({ amount: amount ?? DEFAULT_AMOUNT, interval, placement, embed: false }),
-                    "_blank",
-                  );
+                  window.open(formUrl(false), "_blank");
                   onClose();
                   return;
                 }
@@ -213,29 +222,31 @@ export default function DonatePanel({ open, placement, onClose }: DonatePanelPro
               }}
               className="inline-flex min-h-[52px] w-full items-center justify-center rounded-blob bg-serpent px-6 py-3 font-ui text-lg font-extrabold text-forest-deep shadow-node transition-all duration-150 hover:bg-serpent-deep active:translate-y-1 active:shadow-none disabled:opacity-50"
             >
-              {amount === null ? "Choose an amount" : `Donate €${amount}${monthly ? " monthly" : ""}`}
+              {amount === null
+                ? t("donate.choose")
+                : t(monthly ? "donate.buttonMonthly" : "donate.buttonOnce", { amount: euro })}
             </button>
 
             <p className="text-center font-ui text-xs leading-relaxed text-forest-soft">
-              Card · Apple Pay · Google Pay · PayPal. {IS_NATIVE_APP ? "Opens Donorbox in your browser," : "Secure form by Donorbox,"}
-              official receipt by email.{monthly ? " Cancel monthly giving anytime." : ""}
+              {t(IS_NATIVE_APP ? "donate.methodsNative" : "donate.methods")}
+              {monthly && ` ${t("donate.cancel")}`}
             </p>
           </div>
         ) : (
           <div className="flex min-h-0 flex-1 flex-col gap-2 px-3 pb-3">
             <iframe
-              title="Secure donation form"
-              src={donorboxUrl({ amount: amount ?? DEFAULT_AMOUNT, interval, placement, embed: true })}
+              title={t("donate.formTitle")}
+              src={formUrl(true)}
               allow="payment"
               className="min-h-0 w-full flex-1 rounded-2xl border-0 bg-white"
             />
             <a
-              href={donorboxUrl({ amount: amount ?? DEFAULT_AMOUNT, interval, placement, embed: false })}
+              href={formUrl(false)}
               target="_blank"
               rel="noopener noreferrer"
               className="text-center font-ui text-xs font-bold text-forest-soft underline underline-offset-4"
             >
-              Form not loading? Open it in a new tab
+              {t("donate.newTab")}
             </a>
           </div>
         )}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Lesson } from "@/lib/types";
+import { useI18n } from "@/lib/i18n";
 import { audioFileExists } from "@/lib/audio";
 
 /**
@@ -58,6 +59,7 @@ export default function RecognizeTask({
   const [options] = useState<string[]>(() =>
     shuffle([lesson.glyph, ...lesson.distractors]),
   );
+  const { t } = useI18n();
   const [outcome, setOutcome] = useState<Outcome>("idle");
   const [tappedIndex, setTappedIndex] = useState<number | null>(null);
   const [cueAudio, setCueAudio] = useState<CueAudio>("checking");
@@ -175,7 +177,7 @@ export default function RecognizeTask({
   return (
     <div className="mx-auto w-full max-w-md">
       <h2 className="text-center font-ui text-2xl font-bold text-forest">
-        {byName ? "Which snake is this?" : "Which is the correct one?"}
+        {t(byName ? "recognize.name" : "recognize.sound")}
       </h2>
 
       {/* Name round: the cue is only the snake's name, never sound or glyph. */}
@@ -186,7 +188,7 @@ export default function RecognizeTask({
           </span>
           {lesson.snake_name_meaning && (
             <span className="font-ui text-sm font-semibold text-wisdom-deep">
-              “{lesson.snake_name_meaning}”
+              {t("recognize.nameMeaning", { meaning: lesson.snake_name_meaning })}
             </span>
           )}
         </div>
@@ -200,7 +202,7 @@ export default function RecognizeTask({
           <button
             type="button"
             onClick={playCue}
-            aria-label={`Play the sound ${lesson.phonetic}`}
+            aria-label={t("recognize.play", { sound: lesson.phonetic })}
             className="relative flex h-14 w-14 items-center justify-center rounded-full bg-serpent text-2xl text-forest-deep shadow-node transition-all duration-150 hover:bg-serpent-deep active:translate-y-1 active:shadow-none"
           >
             {cuePlaying && (
@@ -221,13 +223,13 @@ export default function RecognizeTask({
 
       {isRedeeming && (
         <p className="mt-2 text-center font-ui text-sm font-semibold text-wisdom-deep">
-          Two clean answers in a row clears it!
+          {t("recognize.twice")}
         </p>
       )}
 
       <div
         role="group"
-        aria-label="Letter choices"
+        aria-label={t("recognize.choices")}
         className="mt-6 grid grid-cols-2 gap-4"
       >
         {options.map((glyph, index) => (
@@ -235,7 +237,7 @@ export default function RecognizeTask({
             key={`${glyph}-${index}`}
             type="button"
             disabled={decided}
-            aria-label={`Tamil letter option ${glyph}`}
+            aria-label={t("recognize.option", { glyph })}
             onClick={() => handleTap(index)}
             className={cardClasses(index)}
           >

@@ -23,6 +23,10 @@ export interface Compound {
   consonant: string;
   glyph: string;
   translit: string;
+  /** The two halves of `translit` (root "k", sound "aa"), so that another language can spell them
+   *  its own way. A letter from a fixed list has no root. */
+  root: string | null;
+  sound: string;
   audio: string | null;
   /** Author-drawn trace (empty until drawn in /author). */
   trace: NormalizedPoint[][];
@@ -92,6 +96,8 @@ export function buildCompounds(
       // A pure consonant (pulli) is said with a short "i" before it, as
       // Tamil is taught: க் "ik", ம் "im", ப் "ip".
       translit: sound === "" ? `i${root}` : root + sound,
+      root,
+      sound,
       audio: audio[id] ?? null,
       trace: [],
     };
@@ -124,7 +130,7 @@ export function signsFromRaw(raws: any[]): Sign[] {
           : Array.isArray(raw.letters)
             ? (raw.letters as { id: string; glyph: string; translit: string }[]).map((l) => {
                 const id = compoundId(l.id, raw.id);
-                return { id, consonantId: l.id, consonant: l.glyph, glyph: l.glyph, translit: l.translit, audio: audio[id] ?? null, trace: [] };
+                return { id, consonantId: l.id, consonant: l.glyph, glyph: l.glyph, translit: l.translit, root: null, sound: "", audio: audio[id] ?? null, trace: [] };
               })
             : buildCompounds(raw.id, raw.sign, raw.sound, audio),
       } as Sign;
@@ -140,7 +146,7 @@ export function signsFromRaw(raws: any[]): Sign[] {
       .flatMap((s) =>
         GRANTHA_ROOTS.map((g) => {
           const id = compoundId(`${g.id}${s.order}`, set.id);
-          return { id, consonantId: g.id, consonant: g.glyph, glyph: g.glyph + s.sign, translit: s.sound === "" ? `i${g.root}` : g.root + s.sound, audio: saved[id] ?? null, trace: [] };
+          return { id, consonantId: g.id, consonant: g.glyph, glyph: g.glyph + s.sign, translit: s.sound === "" ? `i${g.root}` : g.root + s.sound, root: g.root, sound: s.sound, audio: saved[id] ?? null, trace: [] };
         }),
       );
   }

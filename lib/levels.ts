@@ -8,15 +8,17 @@ export interface SnakeLevel {
   /** Total XP required to reach this level. */
   threshold: number;
   name: string;
+  /** Its name on the screen (locales/*.json). */
+  key: `level.${0 | 150 | 400 | 800 | 1500}`;
   emoji: string;
 }
 
 export const SNAKE_LEVELS: readonly SnakeLevel[] = [
-  { threshold: 0, name: "Hatchling", emoji: "🥚" },
-  { threshold: 150, name: "Grass Snake", emoji: "🌱" },
-  { threshold: 400, name: "Tree Snake", emoji: "🐍" },
-  { threshold: 800, name: "Cobra", emoji: "👑" },
-  { threshold: 1500, name: "Naga", emoji: "✨" },
+  { threshold: 0, name: "Hatchling", key: "level.0", emoji: "🥚" },
+  { threshold: 150, name: "Grass Snake", key: "level.150", emoji: "🌱" },
+  { threshold: 400, name: "Tree Snake", key: "level.400", emoji: "🐍" },
+  { threshold: 800, name: "Cobra", key: "level.800", emoji: "👑" },
+  { threshold: 1500, name: "Naga", key: "level.1500", emoji: "✨" },
 ];
 
 export function levelForXp(xp: number): SnakeLevel {

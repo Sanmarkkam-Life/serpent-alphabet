@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+import { LanguageProvider } from "@/lib/i18n";
+import { langScript } from "@/lib/locales";
 
 const nunito = localFont({
   src: "./fonts/nunito-latin.woff2",
@@ -43,9 +45,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${nunito.variable} ${notoSansTamil.variable}`}>
+    <html
+      lang="en"
+      className={`${nunito.variable} ${notoSansTamil.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: langScript }} />
+      </head>
       <body>
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
         <ServiceWorkerRegister />
       </body>
     </html>

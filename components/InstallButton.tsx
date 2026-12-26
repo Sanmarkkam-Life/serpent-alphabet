@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useI18n } from "@/lib/i18n";
 import {
   APP_URL,
   canPromptInstall,
@@ -21,6 +22,7 @@ import {
 type Help = null | "ios" | "other";
 
 export default function InstallButton() {
+  const { t, rich } = useI18n();
   const [ready, setReady] = useState(false);
   const [installed, setInstalled] = useState(false);
   const [oneTap, setOneTap] = useState(false);
@@ -60,7 +62,7 @@ export default function InstallButton() {
         onClick={() => void onClick()}
         className="rounded-full border-2 border-forest px-4 py-1.5 font-ui text-sm font-bold text-forest"
       >
-        📲 {embedded ? "Open to install" : "Install"}
+        📲 {t(embedded ? "install.embedded" : "install.button")}
       </button>
 
       {help && (
@@ -77,28 +79,30 @@ export default function InstallButton() {
             style={{ paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))" }}
           >
             <h2 id="install-help-title" className="font-ui text-xl font-extrabold text-forest">
-              Put TamiLearn on your home screen
+              {t("install.title")}
             </h2>
             <p className="mt-1 font-ui text-sm text-forest-soft">
-              No app store needed. It installs from the browser, takes little space and updates itself.
+              {t("install.text")}
             </p>
             {help === "ios" ? (
               <ol className="mt-4 list-decimal space-y-2 pl-5 font-ui text-base text-forest">
-                <li>Make sure this page is open in <b>Safari</b>.</li>
+                <li>{rich("install.ios1")}</li>
                 <li>
-                  Tap the <b>Share</b> button{" "}
-                  <span aria-hidden="true" className="inline-block rounded border border-forest px-1 text-sm leading-tight">
-                    ⬆︎
-                  </span>{" "}
-                  (a square with an arrow, at the bottom or top of the screen).
+                  {rich("install.ios2", undefined, {
+                    icon: (text) => (
+                      <span aria-hidden="true" className="inline-block rounded border border-forest px-1 text-sm leading-tight">
+                        {text}
+                      </span>
+                    ),
+                  })}
                 </li>
-                <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+                <li>{rich("install.ios3")}</li>
               </ol>
             ) : (
               <ol className="mt-4 list-decimal space-y-2 pl-5 font-ui text-base text-forest">
-                <li>Open the browser menu: <b>⋮</b> (top right) or <b>≡</b>.</li>
-                <li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li>
-                <li>Confirm with <b>Install</b> or <b>Add</b>.</li>
+                <li>{rich("install.other1")}</li>
+                <li>{rich("install.other2")}</li>
+                <li>{rich("install.other3")}</li>
               </ol>
             )}
             <button
@@ -106,7 +110,7 @@ export default function InstallButton() {
               onClick={() => setHelp(null)}
               className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded-blob bg-serpent font-ui text-base font-extrabold text-forest-deep shadow-node"
             >
-              Got it
+              {t("install.ok")}
             </button>
           </div>
         </div>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
+import { useI18n } from "@/lib/i18n";
 import { markBodyIntroViewed } from "@/lib/progress";
 import VallalarQuote from "@/components/VallalarQuote";
 
@@ -16,27 +17,11 @@ export interface BodyLettersCardProps {
   firstConsonant: { id: string; glyph: string } | null;
 }
 
-/** A Tamil term with its transliteration and meaning, set apart visually. */
-function Term({
-  tamil,
-  translit,
-  meaning,
-}: {
-  tamil: string;
-  translit: string;
-  meaning: string;
-}) {
-  return (
-    <span className="font-semibold text-forest">
-      <span className="font-tamil font-bold">{tamil}</span> ({translit}):{" "}
-      <strong>{meaning}</strong>
-    </span>
-  );
-}
-
 export default function BodyLettersCard({
   firstConsonant,
 }: BodyLettersCardProps) {
+  const { t, rich } = useI18n();
+
   useEffect(() => {
     markBodyIntroViewed();
   }, []);
@@ -45,40 +30,22 @@ export default function BodyLettersCard({
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-5 py-8">
       <div className="animate-pop-in rounded-blob border-2 border-wisdom bg-wisdom-soft p-6 shadow-leaf">
         <p className="font-ui text-sm font-extrabold uppercase tracking-widest text-wisdom-deep">
-          <span aria-hidden="true">🪷</span> Did you know?
+          <span aria-hidden="true">🪷</span> {t("intro.label")}
         </p>
         <h1 className="mt-2 font-ui text-2xl font-extrabold text-forest">
-          The Body Letters
+          {t("body.title")}
         </h1>
 
         <div className="mt-5 space-y-4 font-ui text-base leading-relaxed text-forest">
-          <p>
-            You have met the twelve{" "}
-            <Term tamil="உயிர்" translit="uyir" meaning="the soul letters" />.
-            Now meet the eighteen body letters. Their Tamil name is{" "}
-            <Term tamil="மெய்" translit="mei" meaning="the body" />.
-          </p>
-          <p>
-            A consonant on its own is silent and still. Written with a dot above
-            it, <span className="font-tamil font-bold">க்</span>, it is pure
-            body, waiting. Give it a vowel and it comes alive:{" "}
-            <span className="font-tamil font-bold">க் + அ = க</span> (ka).
-          </p>
-          <p>
-            That is the whole system. Eighteen bodies, twelve souls, and the 216
-            living letters they create together.
-          </p>
-          <p className="font-semibold">
-            You learned the soul. Now you learn the body.
-          </p>
+          <p>{rich("body.p1")}</p>
+          <p>{rich("body.p2")}</p>
+          <p>{rich("body.p3")}</p>
+          <p className="font-semibold">{t("body.p4")}</p>
         </div>
 
         <VallalarQuote
-          lines={[
-            "In the word Tamil, Vallalar says the consonants த், ம் and ழ் are “like the body to the life (uyir)”.",
-            "And a reminder: of repeating the sacred letters of a mantra, Vallalar says this is only “the first doorway”. In the end “one leaves off dwelling on the letters … and stands so that compassion and Sivam alone are the reality.”",
-          ]}
-          source="Vyakhyanangal 3.4.1 · Notes of Teaching 1.52.1"
+          lines={[t("body.quote1"), t("body.quote2")]}
+          source={t("body.source")}
         />
 
         {firstConsonant !== null && (
@@ -86,8 +53,9 @@ export default function BodyLettersCard({
             href={`/lesson/${firstConsonant.id}`}
             className="mt-7 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-blob bg-serpent px-6 py-3 font-ui text-lg font-bold text-forest-deep shadow-node transition-all duration-150 hover:bg-serpent-deep active:translate-y-1 active:shadow-none"
           >
-            Begin with{" "}
-            <span className="font-tamil text-xl">{firstConsonant.glyph}</span>{" "}
+            <span>
+              {rich("intro.beginWith", { glyph: firstConsonant.glyph }, { ta: bigTamil })}
+            </span>
             <span aria-hidden="true">→</span>
           </Link>
         )}
@@ -96,9 +64,17 @@ export default function BodyLettersCard({
           href="/"
           className="mt-3 flex min-h-[48px] items-center justify-center font-ui text-base font-bold text-forest underline underline-offset-4"
         >
-          Back to the path
+          {t("app.back")}
         </Link>
       </div>
     </main>
+  );
+}
+
+function bigTamil(text: string) {
+  return (
+    <span lang="ta" className="font-tamil text-xl">
+      {text}
+    </span>
   );
 }
