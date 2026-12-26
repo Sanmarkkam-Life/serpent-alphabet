@@ -1,6 +1,6 @@
 /* Serpent Alphabet service worker — hand-rolled, no dependencies. */
 
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE_NAME = `serpent-alphabet-${VERSION}`;
 
 /* Paths that are content-addressed or immutable-ish: serve from cache

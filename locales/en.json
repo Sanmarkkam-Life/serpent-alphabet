@@ -110,7 +110,6 @@
 
   "learn.imageAlt": "A friendly snake shaped like the Tamil letter {glyph}, which sounds like {sound}",
   "learn.letter": "The letter {glyph}, pronounced {sound}",
-  "learn.pictureNote": "",
   "learn.meet": "Meet <name>{name}</name>. Remember the name: it starts with this letter's sound.",
   "learn.meetMeaning": "Meet <name>{name}</name> <meaning>({meaning})</meaning>. Remember the name: it starts with this letter's sound.",
   "learn.ask": "Ask KarunAI about <ta>{glyph}</ta>",

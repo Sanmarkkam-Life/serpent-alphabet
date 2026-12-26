@@ -110,7 +110,6 @@
 
   "learn.imageAlt": "Un serpente amichevole che ha la forma della lettera tamil {glyph}, con il suono {sound}",
   "learn.letter": "La lettera {glyph}, si pronuncia {sound}",
-  "learn.pictureNote": "Per il suono segui questa scritta, non quella nel disegno.",
   "learn.meet": "Ti presento <name>{name}</name>. Ricorda il nome: comincia con il suono di questa lettera.",
   "learn.meetMeaning": "Ti presento <name>{name}</name> <meaning>({meaning})</meaning>. Ricorda il nome: comincia con il suono di questa lettera.",
   "learn.ask": "Chiedi a KarunAI di <ta>{glyph}</ta>",

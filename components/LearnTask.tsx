@@ -57,7 +57,7 @@ function AskKarunAI({ glyph }: { glyph: string }) {
 }
 
 export default function LearnTask({ lesson, onPass }: TaskComponentProps) {
-  const { t, rich, isDefault } = useI18n();
+  const { t, rich } = useI18n();
   const [imageFailed, setImageFailed] = useState(false);
   const sound = { glyph: lesson.glyph, sound: lesson.phonetic };
   const soundBadge = (
@@ -90,20 +90,12 @@ export default function LearnTask({ lesson, onPass }: TaskComponentProps) {
             alt={t("learn.imageAlt", sound)}
             onError={() => setImageFailed(true)}
           />
-          {isDefault ? (
-            // The image carries the glyph and its sound visually; keep them
-            // for screen readers without taking vertical space.
+          {/* The pictures have no painted words, so every language writes
+              the sound under them. */}
+          <div className="flex justify-center">
             <span className="sr-only">{t("learn.letter", sound)}</span>
-          ) : (
-            // The sound painted in the pictures is for readers of the default
-            // language only, so any other language writes its own under them.
-            <div className="flex flex-col items-center gap-2 text-center">
-              {soundBadge}
-              <p className="font-ui text-xs font-semibold text-forest-soft">
-                {t("learn.pictureNote")}
-              </p>
-            </div>
-          )}
+            <span aria-hidden="true">{soundBadge}</span>
+          </div>
         </>
       )}
 
